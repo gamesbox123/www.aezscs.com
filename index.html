@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宝可梦游戏大全_60+款历代作品热度排行下载_Pokemon下载-aezscs宝可梦网</title>
+    <meta name="description" content="收录全系列60+款宝可梦游戏，2027新作风浪朱紫剑盾传说Z-A等25款详情页，提供国服国际服双下载入口。">
+    <meta name="keywords" content="宝可梦游戏,宝可梦下载,Pokemon游戏,宝可梦大全,宝可梦朱紫,宝可梦剑盾,宝可梦GO,宝可梦传说Z-A,宝可梦风浪,宝可梦历代作品,宝可梦热度排行,Pokemon Scarlet,Violet,Pokemon GO">
+    <meta name="author" content="aezscs宝可梦游戏大全">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="宝可梦游戏大全_60+款历代作品热度排行下载_Pokemon下载-aezscs宝可梦网">
+    <meta property="og:description" content="收录全系列60+款宝可梦游戏，2027新作风浪朱紫剑盾传说Z-A等25款详情页，提供国服国际服双下载入口。">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:url" content="https://www.aezscs.com/index.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="宝可梦游戏大全_60+款历代作品热度排行下载_Pokemon下载-aezscs宝可梦网">
+    <meta name="twitter:description" content="收录全系列60+款宝可梦游戏，2027新作风浪朱紫剑盾传说Z-A等25款详情页，提供国服国际服双下载入口。">
+    <link rel="canonical" href="https://www.aezscs.com/index.html">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23ee1515' stroke='%231f4d8c' stroke-width='4'/><path d='M2 50h96' stroke='%231f4d8c' stroke-width='8'/><circle cx='50' cy='50' r='14' fill='%23fff' stroke='%231f4d8c' stroke-width='4'/><circle cx='50' cy='50' r='6' fill='%23fff' stroke='%231f4d8c' stroke-width='2'/></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pkm-red: #e60012;
+            --pkm-red-bright: #ee1515;
+            --signal: #f68d1f;
+            --amber: #ecab37;
+            --nav-gold: #e48600;
+            --canvas: #7a8aba;
+            --canvas-soft: #9fbee7;
+            --periwinkle: #8ba1d4;
+            --chrome-indigo: #3d4f97;
+            --platinum: #dedede;
+            --carbon: #21242e;
+            --pkm-blue: #1f4d8c;
+            --pkm-yellow: #FFCB05;
+        }
+        body { font-family: Arial, 'Helvetica Neue', 'Microsoft YaHei', sans-serif; background: var(--canvas); }
+        .pixel { font-family: 'Press Start 2P', monospace; }
+        /* 碳黑命令层：半调网点纹理（喇叭格栅感） */
+        .halftone {
+            background-color: var(--carbon);
+            background-image: radial-gradient(rgba(159,190,231,0.18) 1px, transparent 1px);
+            background-size: 6px 6px;
+        }
+        /* 主机面板：上亮边+下深影的斜切塑料板 */
+        .plate {
+            background: var(--canvas);
+            border-top: 2px solid var(--canvas-soft);
+            border-bottom: 3px solid var(--chrome-indigo);
+        }
+        .plate-raised { background: var(--periwinkle); border-top: 2px solid var(--canvas-soft); border-bottom: 3px solid var(--chrome-indigo); }
+        .chamfer { clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
+        /* 盒装字标：白色粗字+描边+硬阴影（游戏盒艺术字惯例） */
+        .wordmark {
+            font-family: 'Arial Black', 'Microsoft YaHei', sans-serif;
+            font-weight: 900;
+            color: #fff;
+            -webkit-text-stroke: 2px var(--chrome-indigo);
+            text-shadow: 4px 4px 0 var(--pkm-blue), 8px 8px 0 rgba(0,0,0,.35);
+        }
+        .wordmark-gold {
+            font-family: 'Arial Black', 'Microsoft YaHei', sans-serif;
+            font-weight: 900;
+            color: var(--pkm-yellow);
+            -webkit-text-stroke: 1.5px var(--carbon);
+            text-shadow: 3px 3px 0 rgba(0,0,0,.5);
+        }
+        /* 铭刻标签：大写+加字距的丝印图例 */
+        .silk { text-transform: uppercase; letter-spacing: 1px; font-weight: 700; font-size: 11px; color: var(--chrome-indigo); }
+        .silk-light { text-transform: uppercase; letter-spacing: 1px; font-weight: 700; font-size: 11px; color: var(--canvas-soft); }
+        /* 前进圆箭头 */
+        .arrow-btn { background: var(--signal); color: #fff; border-radius: 9999px; transition: transform .15s, background .15s; }
+        .arrow-btn:hover { transform: scale(1.1); background: var(--nav-gold); }
+        .chip-amber { background: var(--amber); color: var(--carbon); }
+        .chip-amber:hover { background: var(--nav-gold); }
+        /* 白金列表行 */
+        .news-row { background: var(--platinum); border: 1px solid var(--chrome-indigo); transition: background .15s, transform .15s; }
+        .news-row:hover { background: #fff; transform: translateX(4px); }
+        .arrow-chip { background: var(--signal); color: #fff; }
+        /* 游戏缩略瓦片 */
+        .game-tile { background: var(--carbon); border: 2px solid var(--chrome-indigo); transition: transform .15s, border-color .15s; }
+        .game-tile:hover { transform: translateY(-4px); border-color: var(--pkm-yellow); }
+        .rank-1 { background: var(--pkm-red-bright); }
+        .rank-2 { background: var(--pkm-blue); }
+        .rank-3 { background: var(--nav-gold); }
+        .heat-badge { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 2px; }
+        .heat-4 { background: var(--pkm-red-bright); color: #fff; }
+        .heat-3 { background: var(--signal); color: #fff; }
+        .heat-2 { background: var(--amber); color: var(--carbon); }
+        .heat-1 { background: var(--platinum); color: var(--chrome-indigo); }
+        .gen-chip { background: var(--periwinkle); border: 1px solid var(--chrome-indigo); color: var(--carbon); font-weight: 700; font-size: 12px; }
+        .gen-chip:hover { background: var(--pkm-yellow); }
+        .btn-bevel { border-top: 2px solid rgba(255,255,255,.5); border-bottom: 3px solid rgba(0,0,0,.3); transition: filter .15s, transform .15s; }
+        .btn-bevel:hover { filter: brightness(1.08); transform: translateY(-2px); }
+        #p5-hero { display: block; }
+        .nav-gold-link { color: var(--nav-gold); }
+        .nav-gold-link:hover { color: var(--pkm-yellow); }
+        .subnav-link { color: var(--chrome-indigo); font-weight: 700; font-size: 11px; }
+        .subnav-link:hover { color: var(--pkm-red); }
+        .fab-main { box-shadow: 0 4px 14px rgba(0,0,0,.4); transition: transform .15s; }
+        .fab-main:hover { transform: scale(1.12); }
+        #backtop { transition: opacity .3s; }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <!-- ===== 顶部碳黑命令层（主导航） ===== -->
+    <header class="halftone sticky top-0 z-50 shadow-lg">
+        <nav class="max-w-6xl mx-auto px-4 h-14 flex items-center gap-3" aria-label="主导航">
+            <!-- 精灵球racetrack徽标 -->
+            <a href="index.html" class="flex items-center gap-2 shrink-0" aria-label="返回宝可梦游戏大全首页">
+                <svg width="34" height="34" viewBox="0 0 100 100" role="img" aria-label="精灵球Logo图标">
+                    <circle cx="50" cy="50" r="48" fill="#ee1515" stroke="#3d4f97" stroke-width="4"/>
+                    <path d="M2 50h96" stroke="#3d4f97" stroke-width="8"/>
+                    <circle cx="50" cy="50" r="14" fill="#fff" stroke="#3d4f97" stroke-width="4"/>
+                    <circle cx="50" cy="50" r="6" fill="#fff" stroke="#3d4f97" stroke-width="2"/>
+                </svg>
+                <span class="hidden sm:inline bg-white rounded-full px-3 py-1 text-sm font-black tracking-wide" style="color:var(--pkm-red)">POKEMON</span>
+            </a>
+            <ul class="hidden md:flex items-center gap-5 ml-2">
+                <li><a href="index.html" class="nav-gold-link text-sm font-bold uppercase tracking-wide">首页</a></li>
+                <li><a href="games-all.html" class="nav-gold-link text-sm font-bold uppercase tracking-wide">全部游戏</a></li>
+                <li><a href="#top10" class="nav-gold-link text-sm font-bold uppercase tracking-wide">热度排行</a></li>
+                <li><a href="#new" class="nav-gold-link text-sm font-bold uppercase tracking-wide">最新作品</a></li>
+                <li><a href="#gens" class="nav-gold-link text-sm font-bold uppercase tracking-wide">世代导航</a></li>
+            </ul>
+            <div class="ml-auto flex items-center gap-2">
+                <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="chip-amber btn-bevel text-xs font-bold uppercase px-3 py-1.5 rounded-sm">国服下载</a>
+                <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="btn-bevel text-xs font-bold uppercase px-3 py-1.5 rounded-sm text-white" style="background:var(--signal)">国际服下载</a>
+                <button id="menu-toggle" class="md:hidden text-white px-2 py-1" aria-label="展开手机菜单"><i class="fas fa-bars"></i></button>
+            </div>
+        </nav>
+        <!-- 手机菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-gray-700 py-2">
+            <a href="games-all.html" class="block px-6 py-2 nav-gold-link font-bold">全部游戏</a>
+            <a href="#top10" class="block px-6 py-2 nav-gold-link font-bold">热度排行</a>
+            <a href="#new" class="block px-6 py-2 nav-gold-link font-bold">最新作品</a>
+            <a href="#gens" class="block px-6 py-2 nav-gold-link font-bold">世代导航</a>
+        </div>
+        <!-- 次级浅蓝条 -->
+        <div style="background:var(--canvas-soft)" class="hidden md:block">
+            <div class="max-w-6xl mx-auto px-4 flex items-center gap-4 py-1">
+                <span class="silk">主系列正作21款</span><span class="subnav-link">|</span>
+                <span class="silk">衍生作品40+款</span><span class="subnav-link">|</span>
+                <span class="silk">覆盖GB→Switch2全平台</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO：p5.js 精灵球星座生成艺术 ===== -->
+    <section class="relative overflow-hidden" style="background:linear-gradient(160deg,#3d4f97 0%,#21242e 100%)">
+        <div id="hero-canvas-wrap" class="absolute inset-0" role="img" aria-label="宝可梦精灵球粒子星座生成艺术动画背景">
+            <div id="p5-hero"></div>
+        </div>
+        <div class="relative z-10 max-w-6xl mx-auto px-4 py-20 md:py-28">
+            <p class="pixel text-xs md:text-sm mb-4" style="color:var(--pkm-yellow)">POKEMON GAME LIBRARY</p>
+            <h1 class="wordmark text-4xl md:text-6xl leading-tight mb-3">宝可梦游戏大全</h1>
+            <p class="wordmark-gold text-xl md:text-3xl mb-6">60+ 款历代作品 · 按热度排序</p>
+            <p class="text-white/90 text-sm md:text-base font-bold max-w-xl mb-8">从1996年红/蓝/黄到2027年风/浪，全系列一网打尽。国服 / 国际服双通道官方下载入口。</p>
+            <div class="flex flex-col sm:flex-row gap-4 mb-10">
+                <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="btn-bevel inline-flex items-center gap-3 text-white px-8 py-4 font-black text-lg rounded-sm" style="background:var(--pkm-red-bright)">
+                    <i class="fas fa-flag"></i>
+                    <span class="text-left"><span class="block text-xs font-normal opacity-90">国服官方</span>立即下载</span>
+                    <span class="arrow-btn w-9 h-9 flex items-center justify-center ml-2"><i class="fas fa-chevron-right"></i></span>
+                </a>
+                <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="btn-bevel inline-flex items-center gap-3 text-white px-8 py-4 font-black text-lg rounded-sm" style="background:var(--pkm-blue)">
+                    <i class="fas fa-globe"></i>
+                    <span class="text-left"><span class="block text-xs font-normal opacity-90">国际服</span>立即下载</span>
+                    <span class="arrow-btn w-9 h-9 flex items-center justify-center ml-2"><i class="fas fa-chevron-right"></i></span>
+                </a>
+            </div>
+            <!-- 数据铭牌 -->
+            <div class="flex flex-wrap gap-6 text-white">
+                <div class="plate-raised chamfer px-5 py-3"><div class="pixel text-lg" style="color:var(--pkm-yellow)">60+</div><div class="silk-light">收录游戏总数</div></div>
+                <div class="plate-raised chamfer px-5 py-3"><div class="pixel text-lg" style="color:var(--pkm-yellow)">10</div><div class="silk-light">游戏世代</div></div>
+                <div class="plate-raised chamfer px-5 py-3"><div class="pixel text-lg" style="color:var(--pkm-yellow)">8亿+</div><div class="silk-light">系列总销量</div></div>
+                <div class="plate-raised chamfer px-5 py-3"><div class="pixel text-lg" style="color:var(--pkm-yellow)">30年</div><div class="silk-light">系列历史</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 最新作品（新情报板） ===== -->
+    <section id="new" class="plate py-14">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="chip-amber text-xs font-bold uppercase px-3 py-1 rounded-sm">New</span>
+                <h2 class="text-2xl md:text-3xl font-black text-white" style="text-shadow:2px 2px 0 var(--chrome-indigo)">最新作品 · 2025-2027</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="pokemon-winds-waves.html" class="plate-raised chamfer p-5 block hover:translate-y-1 transition-transform">
+                    <div class="flex justify-between items-start mb-2"><img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/131.png" alt="宝可梦风浪 - 代表宝可梦拉普拉斯" loading="lazy" class="w-14 h-14 object-contain object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/131.png'"><span class="heat-badge heat-4">★★★★</span></div>
+                    <h3 class="text-lg font-black text-white mb-1" style="text-shadow:1px 1px 0 var(--chrome-indigo)">宝可梦 风 / 浪</h3>
+                    <p class="text-xs text-white/80 mb-2">Pokemon Winds &amp; Waves</p>
+                    <div class="text-xs font-bold text-white/90">第十世代 · Switch 2 · 2027发售</div>
+                    <p class="text-xs text-white/70 mt-2">开放世界海岛冒险全新御三家</p>
+                    <span class="inline-flex items-center gap-2 mt-3 text-xs font-bold" style="color:var(--pkm-yellow)">查看详情 <span class="arrow-chip w-5 h-5 flex items-center justify-center rounded-sm"><i class="fas fa-chevron-right text-[10px]"></i></span></span>
+                </a>
+                <a href="pokemon-pokopia.html" class="plate-raised chamfer p-5 block hover:translate-y-1 transition-transform">
+                    <div class="flex justify-between items-start mb-2"><img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/175.png" alt="Pokopia - 代表宝可梦波克比" loading="lazy" class="w-14 h-14 object-contain object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/175.png'"><span class="heat-badge heat-3">★★★</span></div>
+                    <h3 class="text-lg font-black text-white mb-1" style="text-shadow:1px 1px 0 var(--chrome-indigo)">宝可梦 Pokopia</h3>
+                    <p class="text-xs text-white/80 mb-2">Pokémon Pokopia</p>
+                    <div class="text-xs font-bold text-white/90">生活模拟 · Switch · 2026.3.5</div>
+                    <p class="text-xs text-white/70 mt-2">与宝可梦共建岛屿邻里生活</p>
+                    <span class="inline-flex items-center gap-2 mt-3 text-xs font-bold" style="color:var(--pkm-yellow)">查看详情 <span class="arrow-chip w-5 h-5 flex items-center justify-center rounded-sm"><i class="fas fa-chevron-right text-[10px]"></i></span></span>
+                </a>
+                <a href="pokemon-champions.html" class="plate-raised chamfer p-5 block hover:translate-y-1 transition-transform">
+                    <div class="flex justify-between items-start mb-2"><img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/448.png" alt="Champions - 代表宝可梦路卡利欧" loading="lazy" class="w-14 h-14 object-contain object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/448.png'"><span class="heat-badge heat-3">★★★</span></div>
+                    <h3 class="text-lg font-black text-white mb-1" style="text-shadow:1px 1px 0 var(--chrome-indigo)">宝可梦 Champions</h3>
+                    <p class="text-xs text-white/80 mb-2">Pokémon Champions</p>
+                    <div class="text-xs font-bold text-white/90">对战RPG · 三端 · 2026.4</div>
+                    <p class="text-xs text-white/70 mt-2">安卓iOS Switch跨平台对战</p>
+                    <span class="inline-flex items-center gap-2 mt-3 text-xs font-bold" style="color:var(--pkm-yellow)">查看详情 <span class="arrow-chip w-5 h-5 flex items-center justify-center rounded-sm"><i class="fas fa-chevron-right text-[10px]"></i></span></span>
+                </a>
+                <a href="pokemon-legends-za.html" class="plate-raised chamfer p-5 block hover:translate-y-1 transition-transform">
+                    <div class="flex justify-between items-start mb-2"><img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/718.png" alt="传说Z-A - 代表宝可梦基格尔德" loading="lazy" class="w-14 h-14 object-contain object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/718.png'"><span class="heat-badge heat-4">★★★★</span></div>
+                    <h3 class="text-lg font-black text-white mb-1" style="text-shadow:1px 1px 0 var(--chrome-indigo)">宝可梦传说 Z-A</h3>
+                    <p class="text-xs text-white/80 mb-2">Pokémon Legends: Z-A</p>
+                    <div class="text-xs font-bold text-white/90">动作RPG · Switch 2 · 2025.10</div>
+                    <p class="text-xs text-white/70 mt-2">密阿雷市超级进化实时战斗</p>
+                    <span class="inline-flex items-center gap-2 mt-3 text-xs font-bold" style="color:var(--pkm-yellow)">查看详情 <span class="arrow-chip w-5 h-5 flex items-center justify-center rounded-sm"><i class="fas fa-chevron-right text-[10px]"></i></span></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 热度排行 Top10 ===== -->
+    <section id="top10" class="py-14" style="background:var(--canvas-soft)">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="chip-amber text-xs font-bold uppercase px-3 py-1 rounded-sm">Top 10</span>
+                <h2 class="text-2xl md:text-3xl font-black" style="color:var(--chrome-indigo)">热度排行 TOP 10</h2>
+                <a href="games-all.html" class="ml-auto text-xs font-bold" style="color:var(--pkm-red)">查看60+全部 →</a>
+            </div>
+            <div class="space-y-2">
+                <a href="pokemon-go.html" class="news-row rounded-sm p-3 flex items-center gap-4">
+                    <span class="rank-1 text-white font-black w-8 h-8 flex items-center justify-center rounded-sm text-sm shrink-0">1</span>
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/25.png" alt="宝可梦GO - 代表宝可梦皮卡丘" loading="lazy" class="w-10 h-10 object-contain shrink-0 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/25.png'">
+                    <span class="font-bold text-sm">宝可梦 GO <span class="text-xs text-slate-500">Pokemon GO</span></span>
+                    <span class="hidden sm:inline text-xs text-slate-600">AR手游 · 全球10亿+下载</span>
+                    <span class="arrow-chip w-6 h-6 flex items-center justify-center rounded-sm ml-auto shrink-0"><i class="fas fa-chevron-right text-xs"></i></span>
+                </a>
+                <a href="pokemon-scarlet-violet.html" class="news-row rounded-sm p-3 flex items-center gap-4">
+                    <span class="rank-2 text-white font-black w-8 h-8 flex items-center justify-center rounded-sm text-sm shrink-0">2</span>
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/1008.png" alt="宝可梦朱紫 - 代表宝可梦密勒顿" loading="lazy" class="w-10 h-10 object-contain shrink-0 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/1008.png'">
+                    <span class="font-bold text-sm">宝可梦 朱 / 紫 <span class="text-xs text-slate-500">Scarlet / Violet</span></span>
+                    <span class="hidden sm:inline text-xs text-slate-600">第九世代 · Switch · 2828万</span>
+                    <span class="arrow-chip w-6 h-6 flex items-center justify-center rounded-sm ml-auto shrink-0"><i class="fas fa-chevron-right text-xs"></i></span>
+                </a>
+                <a href="pokemon-sword-shield.html" class="news-row rounded-sm p-3 flex items-center gap-4">
+                    <span class="rank-3 text-white font-black w-8 h-8 flex items-center justify-center rounded-sm text-sm shrink-0">3</span>
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/888.png" alt="宝可梦剑盾 - 代表宝可梦苍响" loading="lazy" class="w-10 h-10 object-contain shrink-0 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/888.png'">
+                    <span class="font-bold text-sm">宝可梦 剑 / 盾 <span class="text-xs text-slate-500">Sword / Shield</span></span>
+                    <span class="hidden sm:inline text-xs text-slate-600">第八世代 · Switch · 2716万</span>
+                    <span class="arrow-chip w-6 h-6 flex items-center justify-center rounded-sm ml-auto shrink-0"><i class="fas fa-chevron-right text-xs"></i></span>
+                </a>
+                <a href="pokemon-red-blue-yellow.html" class="news-row rounded-sm p-3 flex items-center gap-4">
+                    <span class="heat-badge heat-1 font-black w-8 h-8 flex items-center justify-center rounded-sm text-sm shrink-0">4</span>
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/1.png" alt="宝可梦红蓝黄 - 代表宝可梦妙蛙种子" loading="lazy" class="w-10 h-10 object-contain shrink-0 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/1.png'">
+                    <span class="font-bold text-sm">宝可梦 红 / 蓝 / 黄 <span class="text-xs text-slate-500">Red / Blue / Yellow</span></span>
+                    <span class="hidden sm:inline text-xs text-slate-600">第一世代 · GB · 3138万</span>
+                    <span class="arrow-chip w-6 h-6 flex items-center justify-center rounded-sm ml-auto shrink-0"><i class="fas fa-chevron-right text-xs"></i></span>
+                </a>
+                <a href="pokemon-legends-za.html" class="news-row rounded-sm p-3 flex items-center gap-4">
+                    <span class="heat-badge heat-1 font-black w-8 h-8 flex items-center justify-center rounded-sm text-sm shrink-0">5</span>
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/718.png" alt="传说Z-A - 代表宝可梦基格尔德" loading="lazy" class="w-10 h-10 object-contain shrink-0 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/718.png'">
+                    <span class="font-bold text-sm">宝可梦传说 Z-A <span class="text-xs text-slate-500">Legends: Z-A</span></span>
+                    <span class="hidden sm:inline text-xs text-slate-600">动作RPG · Switch 2 · 1279万</span>
+                    <span class="arrow-chip w-6 h-6 flex items-center justify-center rounded-sm ml-auto shrink-0"><i class="fas fa-chevron-right text-xs"></i></span>
+                </a>
+                <a href="pokemon-legends-arceus.html" class="news-row rounded-sm p-3 flex items-center gap-4">
+                    <span class="heat-badge heat-1 font-black w-8 h-8 flex items-center justify-center rounded-sm text-sm shrink-0">6</span>
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/493.png" alt="传说阿尔宙斯 - 代表宝可梦阿尔宙斯" loading="lazy" class="w-10 h-10 object-contain shrink-0 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/493.png'">
+                    <span class="font-bold text-sm">宝可梦传说 阿尔宙斯 <span class="text-xs text-slate-500">Legends: Arceus</span></span>
+                    <span class="hidden sm:inline text-xs text-slate-600">洗翠地区 · Switch · 1483万</span>
+                    <span class="arrow-chip w-6 h-6 flex items-center justify-center rounded-sm ml-auto shrink-0"><i class="fas fa-chevron-right text-xs"></i></span>
+                </a>
+                <a href="pokemon-pokopia.html" class="news-row rounded-sm p-3 flex items-center gap-4">
+                    <span class="heat-badge heat-1 font-black w-8 h-8 flex items-center justify-center rounded-sm text-sm shrink-0">7</span>
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/175.png" alt="Pokopia - 代表宝可梦波克比" loading="lazy" class="w-10 h-10 object-contain shrink-0 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/175.png'">
+                    <span class="font-bold text-sm">宝可梦 Pokopia <span class="text-xs text-slate-500">Pokémon Pokopia</span></span>
+                    <span class="hidden sm:inline text-xs text-slate-600">生活模拟 · Switch · 500万</span>
+                    <span class="arrow-chip w-6 h-6 flex items-center justify-center rounded-sm ml-auto shrink-0"><i class="fas fa-chevron-right text-xs"></i></span>
+                </a>
+                <a href="pokemon-champions.html" class="news-row rounded-sm p-3 flex items-center gap-4">
+                    <span class="heat-badge heat-1 font-black w-8 h-8 flex items-center justify-center rounded-sm text-sm shrink-0">8</span>
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/448.png" alt="Champions - 代表宝可梦路卡利欧" loading="lazy" class="w-10 h-10 object-contain shrink-0 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/448.png'">
+                    <span class="font-bold text-sm">宝可梦 Champions <span class="text-xs text-slate-500">Pokémon Champions</span></span>
+                    <span class="hidden sm:inline text-xs text-slate-600">跨平台对战 · 2026新作</span>
+                    <span class="arrow-chip w-6 h-6 flex items-center justify-center rounded-sm ml-auto shrink-0"><i class="fas fa-chevron-right text-xs"></i></span>
+                </a>
+                <a href="pokemon-firered-leafgreen.html" class="news-row rounded-sm p-3 flex items-center gap-4">
+                    <span class="heat-badge heat-1 font-black w-8 h-8 flex items-center justify-center rounded-sm text-sm shrink-0">9</span>
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/6.png" alt="火红叶绿 - 代表宝可梦喷火龙" loading="lazy" class="w-10 h-10 object-contain shrink-0 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/6.png'">
+                    <span class="font-bold text-sm">宝可梦 火红 / 叶绿 <span class="text-xs text-slate-500">FireRed / LeafGreen</span></span>
+                    <span class="hidden sm:inline text-xs text-slate-600">第一世代复刻 · 1600万</span>
+                    <span class="arrow-chip w-6 h-6 flex items-center justify-center rounded-sm ml-auto shrink-0"><i class="fas fa-chevron-right text-xs"></i></span>
+                </a>
+                <a href="pokemon-gold-silver.html" class="news-row rounded-sm p-3 flex items-center gap-4">
+                    <span class="heat-badge heat-1 font-black w-8 h-8 flex items-center justify-center rounded-sm text-sm shrink-0">10</span>
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/250.png" alt="宝可梦金银 - 代表宝可梦凤王" loading="lazy" class="w-10 h-10 object-contain shrink-0 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/250.png'">
+                    <span class="font-bold text-sm">宝可梦 金 / 银 <span class="text-xs text-slate-500">Gold / Silver</span></span>
+                    <span class="hidden sm:inline text-xs text-slate-600">第二世代 · GBC · 3012万</span>
+                    <span class="arrow-chip w-6 h-6 flex items-center justify-center rounded-sm ml-auto shrink-0"><i class="fas fa-chevron-right text-xs"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 世代导航 ===== -->
+    <section id="gens" class="plate py-14">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="chip-amber text-xs font-bold uppercase px-3 py-1 rounded-sm">Gen</span>
+                <h2 class="text-2xl md:text-3xl font-black text-white" style="text-shadow:2px 2px 0 var(--chrome-indigo)">世代导航</h2>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                <a href="pokemon-red-blue-yellow.html" class="gen-chip rounded-sm px-4 py-3 text-center">第1世代 GB</a>
+                <a href="pokemon-gold-silver.html" class="gen-chip rounded-sm px-4 py-3 text-center">第2世代 GBC</a>
+                <a href="pokemon-ruby-sapphire-emerald.html" class="gen-chip rounded-sm px-4 py-3 text-center">第3世代 GBA</a>
+                <a href="pokemon-diamond-pearl.html" class="gen-chip rounded-sm px-4 py-3 text-center">第4世代 NDS</a>
+                <a href="pokemon-black-white.html" class="gen-chip rounded-sm px-4 py-3 text-center">第5世代 NDS</a>
+                <a href="pokemon-xy.html" class="gen-chip rounded-sm px-4 py-3 text-center">第6世代 3DS</a>
+                <a href="pokemon-sun-moon.html" class="gen-chip rounded-sm px-4 py-3 text-center">第7世代 3DS</a>
+                <a href="pokemon-sword-shield.html" class="gen-chip rounded-sm px-4 py-3 text-center">第8世代 Switch</a>
+                <a href="pokemon-scarlet-violet.html" class="gen-chip rounded-sm px-4 py-3 text-center">第9世代 Switch</a>
+                <a href="pokemon-winds-waves.html" class="gen-chip rounded-sm px-4 py-3 text-center">第10世代 Switch2</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 全部游戏网格 ===== -->
+    <section id="all" class="py-14" style="background:var(--canvas-soft)">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="chip-amber text-xs font-bold uppercase px-3 py-1 rounded-sm">All</span>
+                <h2 class="text-2xl md:text-3xl font-black" style="color:var(--chrome-indigo)">全部游戏 · 热度 Top 25</h2>
+                <a href="games-all.html" class="ml-auto text-xs font-bold" style="color:var(--pkm-red)">衍生大全40+ →</a>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <a href="pokemon-go.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/25.png" alt="宝可梦GO - 代表宝可梦皮卡丘" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/25.png'">
+                    <h3 class="text-sm font-black text-white mb-1">宝可梦 GO</h3>
+                    <p class="silk-light mb-1">AR手游</p>
+                    <p class="text-xs text-white/70">10亿+下载</p>
+                </a>
+                <a href="pokemon-scarlet-violet.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/1008.png" alt="宝可梦朱紫 - 代表宝可梦密勒顿" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/1008.png'">
+                    <h3 class="text-sm font-black text-white mb-1">宝可梦 朱 / 紫</h3>
+                    <p class="silk-light mb-1">Switch</p>
+                    <p class="text-xs text-white/70">2828万</p>
+                </a>
+                <a href="pokemon-sword-shield.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/888.png" alt="宝可梦剑盾 - 代表宝可梦苍响" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/888.png'">
+                    <h3 class="text-sm font-black text-white mb-1">宝可梦 剑 / 盾</h3>
+                    <p class="silk-light mb-1">Switch</p>
+                    <p class="text-xs text-white/70">2716万</p>
+                </a>
+                <a href="pokemon-red-blue-yellow.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/1.png" alt="宝可梦红蓝黄 - 代表宝可梦妙蛙种子" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/1.png'">
+                    <h3 class="text-sm font-black text-white mb-1">宝可梦 红蓝黄</h3>
+                    <p class="silk-light mb-1">GB</p>
+                    <p class="text-xs text-white/70">3138万</p>
+                </a>
+                <a href="pokemon-legends-za.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/718.png" alt="传说Z-A - 代表宝可梦基格尔德" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/718.png'">
+                    <h3 class="text-sm font-black text-white mb-1">传说 Z-A</h3>
+                    <p class="silk-light mb-1">Switch2</p>
+                    <p class="text-xs text-white/70">1279万</p>
+                </a>
+                <a href="pokemon-legends-arceus.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/493.png" alt="传说阿尔宙斯 - 代表宝可梦阿尔宙斯" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/493.png'">
+                    <h3 class="text-sm font-black text-white mb-1">传说 阿尔宙斯</h3>
+                    <p class="silk-light mb-1">Switch</p>
+                    <p class="text-xs text-white/70">1483万</p>
+                </a>
+                <a href="pokemon-pokopia.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/175.png" alt="Pokopia - 代表宝可梦波克比" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/175.png'">
+                    <h3 class="text-sm font-black text-white mb-1">Pokopia</h3>
+                    <p class="silk-light mb-1">Switch</p>
+                    <p class="text-xs text-white/70">500万</p>
+                </a>
+                <a href="pokemon-champions.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/448.png" alt="Champions - 代表宝可梦路卡利欧" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/448.png'">
+                    <h3 class="text-sm font-black text-white mb-1">Champions</h3>
+                    <p class="silk-light mb-1">三端</p>
+                    <p class="text-xs text-white/70">2026新作</p>
+                </a>
+                <a href="pokemon-firered-leafgreen.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/6.png" alt="火红叶绿 - 代表宝可梦喷火龙" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/6.png'">
+                    <h3 class="text-sm font-black text-white mb-1">火红 / 叶绿</h3>
+                    <p class="silk-light mb-1">GBA</p>
+                    <p class="text-xs text-white/70">1600万</p>
+                </a>
+                <a href="pokemon-gold-silver.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/250.png" alt="宝可梦金银 - 代表宝可梦凤王" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/250.png'">
+                    <h3 class="text-sm font-black text-white mb-1">宝可梦 金 / 银</h3>
+                    <p class="silk-light mb-1">GBC</p>
+                    <p class="text-xs text-white/70">3012万</p>
+                </a>
+                <a href="pokemon-diamond-pearl.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/483.png" alt="钻石珍珠 - 代表宝可梦帝牙卢卡" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/483.png'">
+                    <h3 class="text-sm font-black text-white mb-1">钻石 / 珍珠</h3>
+                    <p class="silk-light mb-1">NDS</p>
+                    <p class="text-xs text-white/70">2527万</p>
+                </a>
+                <a href="pokemon-ruby-sapphire-emerald.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/384.png" alt="红蓝绿宝石 - 代表宝可梦烈空坐" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/384.png'">
+                    <h3 class="text-sm font-black text-white mb-1">红蓝绿宝石</h3>
+                    <p class="silk-light mb-1">GBA</p>
+                    <p class="text-xs text-white/70">2328万</p>
+                </a>
+                <a href="pokemon-heartgold-soulsilver.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/249.png" alt="心金魂银 - 代表宝可梦洛奇亚" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/249.png'">
+                    <h3 class="text-sm font-black text-white mb-1">心金 / 魂银</h3>
+                    <p class="silk-light mb-1">NDS</p>
+                    <p class="text-xs text-white/70">1272万</p>
+                </a>
+                <a href="pokemon-black-white.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/644.png" alt="宝可梦黑白 - 代表宝可梦捷克罗姆" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/644.png'">
+                    <h3 class="text-sm font-black text-white mb-1">宝可梦 黑 / 白</h3>
+                    <p class="silk-light mb-1">NDS</p>
+                    <p class="text-xs text-white/70">1564万</p>
+                </a>
+                <a href="pokemon-xy.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/716.png" alt="宝可梦XY - 代表宝可梦哲尔尼亚斯" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/716.png'">
+                    <h3 class="text-sm font-black text-white mb-1">宝可梦 X / Y</h3>
+                    <p class="silk-light mb-1">3DS</p>
+                    <p class="text-xs text-white/70">1680万</p>
+                </a>
+                <a href="pokemon-sun-moon.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/791.png" alt="太阳月亮 - 代表宝可梦索尔迦雷欧" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/791.png'">
+                    <h3 class="text-sm font-black text-white mb-1">太阳 / 月亮</h3>
+                    <p class="silk-light mb-1">3DS</p>
+                    <p class="text-xs text-white/70">1634万</p>
+                </a>
+                <a href="pokemon-brilliant-diamond-shining-pearl.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/484.png" alt="晶灿钻石明亮珍珠 - 代表宝可梦帕路奇亚" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/484.png'">
+                    <h3 class="text-sm font-black text-white mb-1">晶灿钻石 / 明亮珍珠</h3>
+                    <p class="silk-light mb-1">Switch</p>
+                    <p class="text-xs text-white/70">1506万</p>
+                </a>
+                <a href="pokemon-lets-go.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/133.png" alt="Let's Go - 代表宝可梦伊布" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/133.png'">
+                    <h3 class="text-sm font-black text-white mb-1">Let's Go 皮卡丘/伊布</h3>
+                    <p class="silk-light mb-1">Switch</p>
+                    <p class="text-xs text-white/70">1507万</p>
+                </a>
+                <a href="pokemon-oras.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/383.png" alt="欧米伽红蓝宝石 - 代表宝可梦固拉多" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/383.png'">
+                    <h3 class="text-sm font-black text-white mb-1">欧米伽红蓝宝石</h3>
+                    <p class="silk-light mb-1">3DS</p>
+                    <p class="text-xs text-white/70">1468万</p>
+                </a>
+                <a href="pokemon-ultra-sun-moon.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/800.png" alt="究极日月 - 代表宝可梦奈克洛兹玛" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/800.png'">
+                    <h3 class="text-sm font-black text-white mb-1">究极日月</h3>
+                    <p class="silk-light mb-1">3DS</p>
+                    <p class="text-xs text-white/70">926万</p>
+                </a>
+                <a href="pokemon-black2-white2.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/646.png" alt="黑白2 - 代表宝可梦酋雷姆" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/646.png'">
+                    <h3 class="text-sm font-black text-white mb-1">黑 2 / 白 2</h3>
+                    <p class="silk-light mb-1">NDS</p>
+                    <p class="text-xs text-white/70">852万</p>
+                </a>
+                <a href="pokemon-platinum.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/487.png" alt="白金 - 代表宝可梦骑拉帝纳" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/487.png'">
+                    <h3 class="text-sm font-black text-white mb-1">宝可梦 白金</h3>
+                    <p class="silk-light mb-1">NDS</p>
+                    <p class="text-xs text-white/70">760万</p>
+                </a>
+                <a href="pokemon-crystal.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/245.png" alt="水晶 - 代表宝可梦水君" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/245.png'">
+                    <h3 class="text-sm font-black text-white mb-1">宝可梦 水晶</h3>
+                    <p class="silk-light mb-1">GBC</p>
+                    <p class="text-xs text-white/70">639万</p>
+                </a>
+                <a href="smash-bros.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/150.png" alt="大乱斗SP - 代表宝可梦超梦" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/150.png'">
+                    <h3 class="text-sm font-black text-white mb-1">大乱斗 SP</h3>
+                    <p class="silk-light mb-1">Switch</p>
+                    <p class="text-xs text-white/70">3744万</p>
+                </a>
+                <a href="pokemon-unite.html" class="game-tile rounded-sm p-4 block">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/807.png" alt="宝可梦大集结 - 代表宝可梦捷拉奥拉" loading="lazy" class="w-14 h-14 mb-2 mx-auto object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/807.png'">
+                    <h3 class="text-sm font-black text-white mb-1">宝可梦大集结</h3>
+                    <p class="silk-light mb-1">三端MOBA</p>
+                    <p class="text-xs text-white/70">首款MOBA</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 双下载CTA碳黑石板 ===== -->
+    <section id="download" class="halftone py-16 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="wordmark text-3xl md:text-4xl mb-4">准备好了吗，训练家？</h2>
+            <p class="text-white/90 font-bold mb-8 text-sm md:text-base">宝可梦游戏大全 · 国服 / 国际服双通道官方下载入口</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="btn-bevel inline-flex items-center justify-center gap-3 text-white px-8 py-4 font-black text-lg rounded-sm" style="background:var(--pkm-red-bright)">
+                    <i class="fas fa-flag"></i>
+                    <span class="text-left"><span class="block text-xs font-normal opacity-90">国服官方</span>立即下载</span>
+                </a>
+                <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="btn-bevel inline-flex items-center justify-center gap-3 text-white px-8 py-4 font-black text-lg rounded-sm" style="background:var(--pkm-blue)">
+                    <i class="fas fa-globe"></i>
+                    <span class="text-left"><span class="block text-xs font-normal opacity-90">国际服</span>立即下载</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 底部碳黑面板 ===== -->
+    <footer class="halftone py-10 border-t-4" style="border-color:var(--pkm-red-bright)">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <svg width="28" height="28" viewBox="0 0 100 100" role="img" aria-label="精灵球图标">
+                            <circle cx="50" cy="50" r="48" fill="#ee1515" stroke="#3d4f97" stroke-width="4"/>
+                            <path d="M2 50h96" stroke="#3d4f97" stroke-width="8"/>
+                            <circle cx="50" cy="50" r="14" fill="#fff" stroke="#3d4f97" stroke-width="4"/>
+                        </svg>
+                        <span class="text-lg font-black" style="color:var(--pkm-yellow)">宝可梦游戏大全</span>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed">收录全系列 60+ 款宝可梦游戏，按热度排序，提供国服/国际服官方下载入口。</p>
+                </div>
+                <div>
+                    <h4 class="silk-light mb-3">主系列正作</h4>
+                    <ul class="text-xs space-y-1.5">
+                        <li><a href="pokemon-winds-waves.html" class="text-gray-400 hover:text-white">宝可梦 风 / 浪</a></li>
+                        <li><a href="pokemon-scarlet-violet.html" class="text-gray-400 hover:text-white">宝可梦 朱 / 紫</a></li>
+                        <li><a href="pokemon-sword-shield.html" class="text-gray-400 hover:text-white">宝可梦 剑 / 盾</a></li>
+                        <li><a href="pokemon-red-blue-yellow.html" class="text-gray-400 hover:text-white">宝可梦 红蓝黄</a></li>
+                        <li><a href="games-all.html" class="text-gray-400 hover:text-white">更多 21 款正作 →</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="silk-light mb-3">热门衍生</h4>
+                    <ul class="text-xs space-y-1.5">
+                        <li><a href="pokemon-go.html" class="text-gray-400 hover:text-white">宝可梦 GO</a></li>
+                        <li><a href="pokemon-unite.html" class="text-gray-400 hover:text-white">宝可梦大集结</a></li>
+                        <li><a href="smash-bros.html" class="text-gray-400 hover:text-white">大乱斗 SP</a></li>
+                        <li><a href="detective-pikachu.html" class="text-gray-400 hover:text-white">大侦探皮卡丘</a></li>
+                        <li><a href="pokemon-mystery-dungeon.html" class="text-gray-400 hover:text-white">不可思议迷宫</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-6 text-center text-xs text-gray-500">
+                <p>© 2026 www.aezscs.com · Pokémon 是 Nintendo / Game Freak / The Pokémon Company 的注册商标</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== 浮动下载按钮 ===== -->
+    <div class="fixed bottom-4 right-4 z-40 flex flex-col gap-2">
+        <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="fab-main w-14 h-14 rounded-full flex items-center justify-center text-white" style="background:var(--pkm-red-bright)" title="国服下载" aria-label="国服下载按钮">
+            <i class="fas fa-download text-xl"></i>
+        </a>
+        <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="fab-main w-14 h-14 rounded-full flex items-center justify-center text-white" style="background:var(--pkm-blue)" title="国际服下载" aria-label="国际服下载按钮">
+            <i class="fas fa-globe text-xl"></i>
+        </a>
+        <button id="backtop" class="fab-main w-14 h-14 rounded-full flex items-center justify-center text-white opacity-0" style="background:var(--signal)" title="回到顶部" aria-label="回到顶部按钮">
+            <i class="fas fa-chevron-up text-xl"></i>
+        </button>
+    </div>
+
+    <script>
+        // 手机菜单
+        document.getElementById('menu-toggle').addEventListener('click', function () {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        // 回到顶部
+        var backtop = document.getElementById('backtop');
+        window.addEventListener('scroll', function () {
+            backtop.style.opacity = window.scrollY > 400 ? '1' : '0';
+        });
+        backtop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    </script>
+
+    <!-- ===== p5.js 精灵球星座生成艺术（seeded） ===== -->
+    <script>
+        // 「精灵球星座」：Perlin噪声流场驱动的一群迷你精灵球粒子，
+        // 邻近粒子间以细线相连，形成星座般的涌现结构。
+        // 同一 seed 恒定复现（Art Blocks 模式）。
+        var PKM_SEED = 251;            // 皮卡丘图鉴编号
+        var PKM_BALLS = 90;
+        var PKM_LINK_DIST = 90;
+        var particles = [];
+        var fieldTime = 0;
+
+        function setup() {
+            var wrap = document.getElementById('p5-hero');
+            var w = wrap.offsetWidth || windowWidth;
+            var h = wrap.parentElement.offsetHeight || 480;
+            var cnv = createCanvas(w, h);
+            cnv.parent(wrap);
+            randomSeed(PKM_SEED);
+            noiseSeed(PKM_SEED);
+            for (var i = 0; i < PKM_BALLS; i++) {
+                particles.push(new PokeParticle());
+            }
+            noStroke();
+        }
+
+        function windowResized() {
+            var wrap = document.getElementById('p5-hero');
+            resizeCanvas(wrap.offsetWidth, wrap.parentElement.offsetHeight);
+        }
+
+        function draw() {
+            // 半透明碳黑覆盖，形成拖影
+            fill(33, 36, 46, 26);
+            rect(0, 0, width, height);
+            fieldTime += 0.003;
+
+            // 星座连线
+            stroke(255, 203, 5, 30);   // 宝可梦黄，低透明度
+            strokeWeight(1);
+            for (var i = 0; i < particles.length; i++) {
+                for (var j = i + 1; j < particles.length; j++) {
+                    var d = dist(particles[i].x, particles[i].y, particles[j].x, particles[j].y);
+                    if (d < PKM_LINK_DIST) {
+                        line(particles[i].x, particles[i].y, particles[j].x, particles[j].y);
+                    }
+                }
+            }
+            noStroke();
+
+            for (var k = 0; k < particles.length; k++) {
+                particles[k].update();
+                particles[k].show();
+                particles[k].edges();
+            }
+        }
+
+        function PokeParticle() {
+            this.x = random(width);
+            this.y = random(height);
+            this.r = random(3, 7);
+            this.speed = random(0.4, 1.2);
+            // 配色涌现：红 / 蓝 / 黄 / 白 四色精灵球
+            this.palette = random([[238, 21, 21], [31, 77, 140], [255, 203, 5], [230, 230, 230]]);
+            this.update = function () {
+                var a = noise(this.x * 0.002, this.y * 0.002, fieldTime) * TWO_PI * 2;
+                this.x += cos(a) * this.speed;
+                this.y += sin(a) * this.speed;
+                // 鼠标轻微吸引
+                if (mouseX > 0 && mouseY > 0) {
+                    var md = dist(this.x, this.y, mouseX, mouseY);
+                    if (md > 60 && md < 240) {
+                        this.x += (mouseX - this.x) / md * 0.6;
+                        this.y += (mouseY - this.y) / md * 0.6;
+                    }
+                }
+            };
+            this.edges = function () {
+                if (this.x < -10) this.x = width + 10;
+                if (this.x > width + 10) this.x = -10;
+                if (this.y < -10) this.y = height + 10;
+                if (this.y > height + 10) this.y = -10;
+            };
+            this.show = function () {
+                var col = this.palette;
+                var alpha = map(this.speed, 0.4, 1.2, 120, 220);
+                push();
+                translate(this.x, this.y);
+                // 上半球（本体色）
+                fill(col[0], col[1], col[2], alpha);
+                arc(0, 0, this.r * 2, this.r * 2, PI, TWO_PI);
+                // 下半球（白）
+                fill(250, 250, 250, alpha);
+                arc(0, 0, this.r * 2, this.r * 2, 0, PI);
+                // 分界带 + 中央按钮
+                stroke(61, 79, 151, alpha);
+                strokeWeight(1);
+                line(-this.r, 0, this.r, 0);
+                noStroke();
+                fill(255, alpha);
+                circle(0, 0, this.r * 0.6);
+                pop();
+            };
+        }
+    </script>
+</body>
+</html>

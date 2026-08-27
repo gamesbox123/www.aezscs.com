@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宝可梦GO(Pokemon GO)下载_AR实景户外手游_全球10亿下载10周年-aezscs</title>
+    <meta name="description" content="宝可梦GO是Niantic开发的AR实景手游，2016上线累计10亿+下载，户外捕捉道馆对战团体战，10周年企划进行中。">
+    <meta name="keywords" content="宝可梦GO,Pokemon GO下载,宝可梦手游,AR手游,宝可梦AR,户外探索手游,宝可梦道馆,团体战,宝可梦GO捕捉,Pikachu GO,Niantic,宝可梦10周年">
+    <meta name="author" content="aezscs宝可梦游戏大全">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="宝可梦GO(Pokemon GO)下载_AR实景户外手游_全球10亿下载10周年-aezscs">
+    <meta property="og:description" content="宝可梦GO是Niantic开发的AR实景手游，2016上线累计10亿+下载，户外捕捉道馆对战团体战，10周年企划进行中。">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:url" content="https://www.aezscs.com/pokemon-go.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="宝可梦GO(Pokemon GO)下载_AR实景户外手游_全球10亿下载10周年-aezscs">
+    <meta name="twitter:description" content="宝可梦GO是Niantic开发的AR实景手游，2016上线累计10亿+下载，户外捕捉道馆对战团体战，10周年企划进行中。">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23FFCB05' stroke='%23EE1515' stroke-width='4'/><path d='M2 50h96' stroke='%23EE1515' stroke-width='6'/><circle cx='50' cy='50' r='14' fill='%23fff' stroke='%23EE1515' stroke-width='4'/></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* GO主题：皮卡丘黄+活力红+地图绿 */
+        :root {
+            --pika-yellow: #FFCB05;
+            --pika-dark: #C99A00;
+            --go-red: #EE1515;
+            --map-green: #34A853;
+            --map-blue: #4285F4;
+            --map-road: #5f6368;
+        }
+        body { background: #fefce8; font-family: 'Noto Sans', -apple-system, sans-serif; }
+        .go-hero {
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(52, 168, 83, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(66, 133, 244, 0.3) 0%, transparent 50%),
+                linear-gradient(135deg, #FFCB05 0%, #FFD54F 50%, #FFF59D 100%);
+        }
+        /* 地图网格背景 */
+        .map-grid {
+            background-image:
+                linear-gradient(rgba(238, 21, 21, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(238, 21, 21, 0.08) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        .card-hover {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgba(238, 21, 21, 0.3);
+        }
+        .btn-hover { transition: all 0.3s ease; }
+        .btn-hover:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 12px 24px -6px rgba(238, 21, 21, 0.4);
+        }
+        html { scroll-behavior: smooth; }
+        @keyframes pulse-gps {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+        }
+        .gps-pulse {
+            animation: pulse-gps 2s ease-in-out infinite;
+        }
+        @keyframes bounce-ball {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(180deg); }
+        }
+        .ball-bounce { animation: bounce-ball 1.5s ease-in-out infinite; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up { animation: fadeUp 0.8s ease-out forwards; }
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid #4285F4;
+            outline-offset: 2px;
+        }
+        .ar-shadow { box-shadow: 0 20px 60px -15px rgba(238, 21, 21, 0.4); }
+    </style>
+<link rel="canonical" href="https://www.aezscs.com/pokemon-go.html">
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- 顶部导航 -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-lg shadow-md border-b-4 border-yellow-400">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center max-w-7xl">
+            <a href="index.html" class="flex items-center gap-2">
+                <div class="relative">
+                    <i class="fas fa-location-crosshairs text-2xl text-red-600"></i>
+                    <span class="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full border-2 border-white"></span>
+                </div>
+                <span class="text-lg font-extrabold text-red-600">宝可梦 GO</span>
+            </a>
+            <ul class="hidden md:flex items-center gap-6 text-sm font-semibold">
+                <li><a href="index.html" class="text-slate-600 hover:text-red-600">首页</a></li>
+                <li><a href="#intro" class="text-slate-600 hover:text-red-600">游戏简介</a></li>
+                <li><a href="#features" class="text-slate-600 hover:text-red-600">核心玩法</a></li>
+                <li><a href="#download" class="text-slate-600 hover:text-red-600">下载</a></li>
+            </ul>
+            <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="bg-red-600 text-white px-5 py-2 rounded-full font-bold text-sm btn-hover flex items-center gap-2">
+                <i class="fas fa-download"></i> 国服下载
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero: 地图实景风 -->
+    <header class="relative go-hero text-slate-900 overflow-hidden">
+        <!-- 地图网格背景 -->
+        <div class="absolute inset-0 map-grid opacity-50"></div>
+        
+        <!-- 地图装饰：定位点 -->
+        <div class="absolute top-1/4 left-1/4 text-3xl gps-pulse">📍</div>
+        <div class="absolute top-1/3 right-1/3 text-2xl opacity-70">🏪</div>
+        <div class="absolute bottom-1/4 left-1/3 text-2xl opacity-70">⛲</div>
+        <div class="absolute top-1/2 right-1/4 text-3xl gps-pulse" style="animation-delay: 0.5s;">📍</div>
+        
+        <!-- 飘浮精灵球 -->
+        <div class="absolute top-20 right-20 text-5xl ball-bounce hidden md:block">🔴</div>
+        <div class="absolute bottom-32 left-20 text-3xl ball-bounce hidden md:block" style="animation-delay: 0.5s;">🔴</div>
+        
+        <div class="container mx-auto px-4 max-w-7xl relative z-10 py-16 md:py-24">
+            <div class="max-w-3xl fade-up">
+                <div class="flex flex-wrap gap-2 mb-5">
+                    <span class="bg-red-600 text-white px-4 py-1.5 rounded-full text-xs font-bold">10 周年企划</span>
+                    <span class="bg-green-600 text-white px-4 py-1.5 rounded-full text-xs font-bold">AR 实景手游</span>
+                    <span class="bg-blue-600 text-white px-4 py-1.5 rounded-full text-xs font-bold">全球 10 亿+ 下载</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-3 leading-tight">
+                    宝可梦 GO
+                </h1>
+                <p class="text-xl md:text-2xl font-bold mb-4 text-red-600">Pokémon GO · 走出去 · 捕捉世界</p>
+                <p class="text-base md:text-lg mb-8 text-slate-700 leading-relaxed max-w-2xl">
+                    Niantic 开发的 AR 实景探索手游，2016 年上线引爆全球。走出户外，在现实世界中捕捉宝可梦、挑战道馆、参与团体战。累计收入超 60 亿美元，2025 年仍达 5.25 亿美元，史上最成功手游之一。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-red-600 text-white px-8 py-4 rounded-full font-extrabold text-lg btn-hover shadow-2xl">
+                        <i class="fas fa-flag"></i> 国服下载入口
+                    </a>
+                    <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-slate-900 text-white px-8 py-4 rounded-full font-extrabold text-lg btn-hover shadow-2xl">
+                        <i class="fas fa-globe"></i> 国际服下载
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 波浪分割 -->
+        <svg role="img" aria-label="宝可梦GO装饰图形" class="block w-full" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="#fefce8"/>
+        </svg>
+    </header>
+
+    <!-- 数据统计带 -->
+    <section class="py-10 bg-yellow-50 border-y-4 border-yellow-300">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-red-600">10 亿+</div>
+                    <div class="text-xs text-slate-600 mt-1">全球累计下载</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-green-600">$60亿+</div>
+                    <div class="text-xs text-slate-600 mt-1">累计收入</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-blue-600">20.1 万</div>
+                    <div class="text-xs text-slate-600 mt-1">Google 月搜(实测)</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-yellow-600">2016</div>
+                    <div class="text-xs text-slate-600 mt-1">上线至今 10 周年</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 游戏简介 -->
+    <section id="intro" class="py-16 bg-yellow-50">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div class="order-2 md:order-1">
+                    <span class="text-red-600 font-bold text-sm tracking-widest">INTRO · 游戏简介</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-1 mb-5">用脚步丈量宝可梦世界</h2>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        <strong>《宝可梦 GO》</strong>（Pokémon GO）由 Niantic 与 The Pokémon Company 联合打造，2016 年 7 月正式上线，凭借 AR（增强现实）技术将宝可梦世界融入现实街道。
+                    </p>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        玩家需走出户外，使用手机 GPS 定位在城市中漫步，于公园、广场、地标建筑附近遭遇宝可梦。精灵球不再是按键，而是真实"抛掷"动作。道馆、补给站与现实地点绑定，让全球玩家穿越城市间展开冒险。
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        自上线以来，本作持续运营 10 年，每月仍有大量活动、团体战、特殊调查、对战联盟更新，是手游史上生命力最长的作品之一。
+                    </p>
+                </div>
+                <div class="order-1 md:order-2">
+                    <div class="aspect-square rounded-3xl bg-gradient-to-br from-yellow-300 to-red-400 overflow-hidden relative shadow-2xl ar-shadow">
+                        <div class="absolute inset-0 map-grid opacity-40"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-center text-white">
+                                <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/25.png" alt="皮卡丘" loading="lazy" class="w-28 h-28 md:w-32 md:h-32 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/25.png'">
+                                <div class="text-xl font-extrabold">现实世界即冒险地图</div>
+                                <div class="text-sm opacity-90 mt-1">GPS · AR · 实景捕捉</div>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 right-4 text-2xl gps-pulse">📍</div>
+                        <div class="absolute bottom-4 left-4 text-2xl opacity-70">🏪</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心玩法 -->
+    <section id="features" class="py-16 bg-white">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="text-center mb-12">
+                <span class="text-red-600 font-bold text-sm tracking-widest">FEATURES · 核心玩法</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-1">户外 AR 五大体验</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card-hover bg-gradient-to-br from-yellow-50 to-red-50 rounded-3xl p-6 border-2 border-yellow-200">
+                    <div class="text-4xl mb-4">📍</div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">实景探索</h3>
+                    <p class="text-sm text-slate-600">GPS 实时定位，于城市街道、公园、地标间漫步，遭遇随机出现的宝可梦。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-red-50 to-pink-50 rounded-3xl p-6 border-2 border-red-200">
+                    <div class="text-4xl mb-4">🎯</div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">AR 抛掷捕捉</h3>
+                    <p class="text-sm text-slate-600">真实场景中投掷精灵球，弯曲球、精准球、连击加成提升捕捉效率。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-blue-50 to-green-50 rounded-3xl p-6 border-2 border-blue-200">
+                    <div class="text-4xl mb-4">⚔️</div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">道馆对战</h3>
+                    <p class="text-sm text-slate-600">三大阵营（红黄蓝）争夺现实道馆控制权，6v6 战斗派驻与挑战。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-purple-50 to-yellow-50 rounded-3xl p-6 border-2 border-purple-200">
+                    <div class="text-4xl mb-4">💥</div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">团体战</h3>
+                    <p class="text-sm text-slate-600">多人组队挑战强力团队 Boss，赢取稀有宝可梦与稀有道具。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-green-50 to-yellow-50 rounded-3xl p-6 border-2 border-green-200">
+                    <div class="text-4xl mb-4">🚶</div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">蛋与 buddy</h3>
+                    <p class="text-sm text-slate-600">步行孵化蛋、与伙伴宝可梦建立羁绊，解锁特殊进化形态。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-orange-50 to-red-50 rounded-3xl p-6 border-2 border-orange-200">
+                    <div class="text-4xl mb-4">📡</div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">特殊调查</h3>
+                    <p class="text-sm text-slate-600">跟随剧情任务，邂逅幻之宝可梦如梦幻、谢米、玛机雅娜等。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10周年纪念 -->
+    <section class="py-16 bg-gradient-to-r from-red-600 via-yellow-500 to-green-600 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 opacity-20 text-9xl">🎉</div>
+        <div class="absolute bottom-0 left-0 opacity-20 text-7xl">🎁</div>
+        <div class="container mx-auto px-4 max-w-5xl relative z-10 text-center">
+            <span class="inline-block bg-white text-red-600 px-4 py-1 rounded-full text-xs font-bold mb-4">10TH ANNIVERSARY · 10 周年企划</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-4">10 周年 · 30 周年双重盛典</h2>
+            <p class="text-base md:text-lg opacity-95 mb-8 max-w-2xl mx-auto">2026 年是宝可梦 IP 30 周年，也是 GO 上线 10 周年。"你最喜爱的宝可梦是哪只"全球活动正在 Pokémon GO 中进行，是回归或入坑的最佳时机。</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-white text-red-600 px-8 py-3 rounded-full font-extrabold btn-hover">
+                    <i class="fas fa-flag"></i> 国服下载
+                </a>
+                <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-slate-900 text-white px-8 py-3 rounded-full font-extrabold btn-hover">
+                    <i class="fas fa-globe"></i> 国际服下载
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 平台信息 -->
+    <section class="py-12 bg-slate-100">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <div class="grid md:grid-cols-4 gap-4 text-center">
+                <div class="bg-white rounded-2xl p-6 shadow">
+                    <i class="fab fa-apple text-3xl text-slate-900 mb-2"></i>
+                    <div class="font-bold">iOS</div>
+                    <div class="text-xs text-slate-500">iPhone / iPad</div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow">
+                    <i class="fab fa-android text-3xl text-green-600 mb-2"></i>
+                    <div class="font-bold">Android</div>
+                    <div class="text-xs text-slate-500">5.0+ 系统</div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow">
+                    <i class="fas fa-calendar text-3xl text-red-600 mb-2"></i>
+                    <div class="font-bold">上线日</div>
+                    <div class="text-xs text-slate-500">2016.7.6</div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow">
+                    <i class="fas fa-building text-3xl text-blue-600 mb-2"></i>
+                    <div class="font-bold">开发商</div>
+                    <div class="text-xs text-slate-500">Niantic, Inc.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 下载CTA -->
+    <section id="download" class="py-16 go-hero text-slate-900 relative overflow-hidden">
+        <div class="absolute inset-0 map-grid opacity-30"></div>
+        <div class="container mx-auto px-4 max-w-5xl relative z-10 text-center">
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-4">准备好走出户外了吗？</h2>
+            <p class="text-base md:text-lg text-slate-700 mb-8">国服 / 国际服 双通道官方下载入口</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 bg-red-600 text-white px-10 py-4 rounded-full font-extrabold text-lg btn-hover shadow-2xl">
+                    <i class="fas fa-flag"></i>
+                    <div class="text-left">
+                        <div class="text-xs opacity-90 font-normal">国服官方</div>
+                        <div>立即下载</div>
+                    </div>
+                </a>
+                <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 bg-slate-900 text-white px-10 py-4 rounded-full font-extrabold text-lg btn-hover shadow-2xl">
+                    <i class="fas fa-globe"></i>
+                    <div class="text-left">
+                        <div class="text-xs opacity-90 font-normal">国际服</div>
+                        <div>立即下载</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="bg-slate-900 text-white py-10">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-location-crosshairs text-2xl text-yellow-400"></i>
+                    <span class="text-lg font-extrabold text-red-500">宝可梦 GO</span>
+                </div>
+                <a href="index.html" class="text-sm text-gray-400 hover:text-white">← 返回首页宝可梦大全</a>
+            </div>
+            <div class="border-t border-gray-700 pt-6 text-center text-xs text-gray-500">
+                <p>© 2026 www.aezscs.com · Pokémon GO 是 Niantic / The Pokémon Company 的注册商标</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 浮动下载按钮 -->
+    <div class="fixed bottom-4 right-4 z-40 flex flex-col gap-2">
+        <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="bg-red-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl btn-hover" title="国服下载">
+            <i class="fas fa-download text-xl"></i>
+        </a>
+        <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="bg-slate-900 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl btn-hover" title="国际服下载">
+            <i class="fas fa-globe text-xl"></i>
+        </a>
+    </div>
+</body>
+</html>

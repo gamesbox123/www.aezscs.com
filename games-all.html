@@ -1,0 +1,950 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宝可梦衍生作品大全_60+款全部游戏列表分类下载_主系列21款+衍生40款-aezscs</title>
+    <meta name="description" content="宝可梦全部游戏大全60+款分类列表，主系列正作21款详情页+热门衍生7款+衍生大全40款，体育场格斗迷宫探险队消除等类型。">
+    <meta name="keywords" content="宝可梦大全,宝可梦全部游戏,宝可梦衍生作品,宝可梦游戏列表,Pokemon spinoff list,宝可梦主系列,宝可梦衍生,宝可梦体育场,宝可梦迷宫,宝可梦探险队">
+    <meta name="author" content="aezscs宝可梦游戏大全">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="宝可梦衍生作品大全_60+款全部游戏列表分类下载_主系列21款+衍生40款-aezscs">
+    <meta property="og:description" content="宝可梦全部游戏大全60+款分类列表，主系列正作21款详情页+热门衍生7款+衍生大全40款，体育场格斗迷宫探险队消除等类型。">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:url" content="https://www.aezscs.com/games-all.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="宝可梦衍生作品大全_60+款全部游戏列表分类下载_主系列21款+衍生40款-aezscs">
+    <meta name="twitter:description" content="宝可梦全部游戏大全60+款分类列表，主系列正作21款详情页+热门衍生7款+衍生大全40款，体育场格斗迷宫探险队消除等类型。">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23FFCB05' stroke='%23EE1515' stroke-width='4'/><path d='M2 50h96' stroke='%23EE1515' stroke-width='6'/><circle cx='50' cy='50' r='14' fill='%23fff' stroke='%23EE1515' stroke-width='4'/></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* 大全主题：宝可梦红+精灵球蓝+皮卡丘黄 */
+        :root {
+            --poke-red: #EE1515;
+            --poke-blue: #1F4D8C;
+            --pika-yellow: #FFCB05;
+            --poke-white: #FAFAFA;
+        }
+        body { background: #FAFAFA; font-family: 'Noto Sans', -apple-system, sans-serif; }
+        .dex-hero {
+            background:
+                radial-gradient(circle at 25% 30%, rgba(255, 203, 5, 0.35) 0%, transparent 55%),
+                radial-gradient(circle at 75% 70%, rgba(31, 77, 140, 0.4) 0%, transparent 55%),
+                linear-gradient(135deg, #EE1515 0%, #B90505 50%, #1F4D8C 100%);
+        }
+        /* 精灵球纹理背景 */
+        .ball-grid {
+            background-image:
+                radial-gradient(circle at 50% 50%, rgba(238, 21, 21, 0.06) 2px, transparent 3px);
+            background-size: 30px 30px;
+        }
+        .card-hover {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 20px 40px -12px rgba(238, 21, 21, 0.3);
+        }
+        .btn-hover { transition: all 0.3s ease; }
+        .btn-hover:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 12px 24px -6px rgba(238, 21, 21, 0.4);
+        }
+        html { scroll-behavior: smooth; }
+        @keyframes spin-ball {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .ball-spin { animation: spin-ball 8s linear infinite; }
+        @keyframes pop-in {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .pop-in { animation: pop-in 0.6s ease-out forwards; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up { animation: fadeUp 0.8s ease-out forwards; }
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid var(--poke-blue);
+            outline-offset: 2px;
+        }
+        /* 热度徽章 */
+        .heat-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        .heat-5 { background: linear-gradient(135deg, #EE1515, #FFCB05); color: #fff; }
+        .heat-4 { background: #EE1515; color: #fff; }
+        .heat-3 { background: #FFCB05; color: #5D3A1A; }
+        .heat-2 { background: #1F4D8C; color: #fff; }
+        .heat-1 { background: #6B7280; color: #fff; }
+        /* 精灵球装饰 */
+        .pokeball-deco {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(to bottom, #EE1515 0% 47%, #1F2937 47% 53%, #fff 53% 100%);
+            border: 3px solid #1F2937;
+            position: relative;
+        }
+        .pokeball-deco::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border: 3px solid #1F2937;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .category-anchor {
+            scroll-margin-top: 90px;
+        }
+    </style>
+<link rel="canonical" href="https://www.aezscs.com/games-all.html">
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- 顶部导航 -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-lg shadow-md border-b-4 border-red-600">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center max-w-7xl">
+            <a href="index.html" class="flex items-center gap-2">
+                <div class="relative w-8 h-8">
+                    <div class="pokeball-deco" style="width:32px;height:32px;border-width:2px;"></div>
+                </div>
+                <span class="text-lg font-extrabold text-red-600">宝可梦大全</span>
+            </a>
+            <ul class="hidden md:flex items-center gap-5 text-sm font-semibold">
+                <li><a href="index.html" class="text-slate-600 hover:text-red-600">首页</a></li>
+                <li><a href="#main" class="text-slate-600 hover:text-red-600">主系列正作</a></li>
+                <li><a href="#hot" class="text-slate-600 hover:text-red-600">热门衍生</a></li>
+                <li><a href="#spinoff" class="text-slate-600 hover:text-red-600">衍生大全</a></li>
+                <li><a href="#download" class="text-slate-600 hover:text-red-600">下载</a></li>
+            </ul>
+            <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="bg-red-600 text-white px-5 py-2 rounded-full font-bold text-sm btn-hover flex items-center gap-2">
+                <i class="fas fa-download"></i> 国服下载
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero: 宝可梦大全 -->
+    <header class="relative dex-hero text-white overflow-hidden">
+        <div class="absolute inset-0 ball-grid opacity-30"></div>
+
+        <!-- 装饰：飘浮精灵球 -->
+        <div class="absolute top-20 right-20 ball-spin hidden md:block">
+            <div class="pokeball-deco"></div>
+        </div>
+        <div class="absolute bottom-32 left-16 ball-spin hidden md:block" style="animation-delay: 1s;">
+            <div class="pokeball-deco" style="transform:scale(0.7);"></div>
+        </div>
+        <div class="absolute top-1/2 right-1/3 ball-spin hidden lg:block" style="animation-delay: 2s;">
+            <div class="pokeball-deco" style="transform:scale(0.5);"></div>
+        </div>
+
+        <!-- 热度徽章装饰 -->
+        <div class="absolute top-1/3 left-12 text-3xl opacity-30 hidden lg:block">🔥</div>
+        <div class="absolute bottom-1/4 right-12 text-4xl opacity-30 hidden lg:block">⭐</div>
+
+        <div class="container mx-auto px-4 max-w-7xl relative z-10 py-16 md:py-24">
+            <div class="max-w-3xl fade-up">
+                <div class="flex flex-wrap gap-2 mb-5">
+                    <span class="bg-yellow-400 text-red-700 px-4 py-1.5 rounded-full text-xs font-bold">60+ 款收录</span>
+                    <span class="bg-blue-700 text-white px-4 py-1.5 rounded-full text-xs font-bold">3 大分类</span>
+                    <span class="bg-white text-red-700 px-4 py-1.5 rounded-full text-xs font-bold">全系列索引</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-3 leading-tight">
+                    宝可梦衍生作品大全
+                </h1>
+                <p class="text-xl md:text-2xl font-bold mb-4 text-yellow-300">Pokémon Spinoff List · 全系列 60+ 款</p>
+                <p class="text-base md:text-lg mb-8 opacity-95 leading-relaxed max-w-2xl">
+                    收录宝可梦 IP 自 1996 年以来 30 年间推出的全部 60+ 款电子游戏作品。按主系列正作、热门衍生、衍生大全三大分类清晰索引。每款含中英文名、类型、发售日、平台、热度评级与详情链接，是宝可梦玩家的终极查表入口。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="#main" class="inline-flex items-center justify-center gap-2 bg-white text-red-600 px-8 py-4 rounded-full font-extrabold text-lg btn-hover shadow-2xl">
+                        <i class="fas fa-list"></i> 浏 览 大 全
+                    </a>
+                    <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-slate-900 border-2 border-white text-white px-8 py-4 rounded-full font-extrabold text-lg btn-hover shadow-2xl">
+                        <i class="fas fa-flag"></i> 国服下载入口
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 波浪分割 -->
+        <svg role="img" aria-label="宝可梦衍生作品大全装饰图形" class="block w-full" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="#FAFAFA"/>
+        </svg>
+    </header>
+
+    <!-- 统计带 -->
+    <section class="py-8 bg-yellow-50 border-y-4 border-yellow-400">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-red-600">60+</div>
+                    <div class="text-xs text-slate-600 mt-1">收录游戏数</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-blue-700">28 款</div>
+                    <div class="text-xs text-slate-600 mt-1">已建详情页</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-yellow-600">30 年</div>
+                    <div class="text-xs text-slate-600 mt-1">IP 历程</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-red-600">3 类</div>
+                    <div class="text-xs text-slate-600 mt-1">分类清晰</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分类锚点导航 -->
+    <section class="py-6 bg-white shadow-sm">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="#main" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-red-100 text-red-700 font-bold text-sm border-2 border-red-200 btn-hover">
+                    <i class="fas fa-trophy"></i> 主系列正作 (21)
+                </a>
+                <a href="#hot" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-yellow-100 text-yellow-800 font-bold text-sm border-2 border-yellow-300 btn-hover">
+                    <i class="fas fa-fire"></i> 热门衍生 (7)
+                </a>
+                <a href="#spinoff" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-blue-100 text-blue-800 font-bold text-sm border-2 border-blue-200 btn-hover">
+                    <i class="fas fa-puzzle-piece"></i> 衍生大全 (40+)
+                </a>
+                <a href="#download" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-slate-100 text-slate-700 font-bold text-sm border-2 border-slate-300 btn-hover">
+                    <i class="fas fa-download"></i> 双下载入口
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主系列正作 -->
+    <section id="main" class="category-anchor py-16 bg-white">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="text-center mb-12">
+                <span class="text-red-600 font-bold text-sm tracking-widest">CATEGORY 01 · 主系列正作</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-1">主 系 列 正 作 · 21 款</h2>
+                <p class="text-slate-500 mt-2">从 1996 年红绿蓝到 2026 传说 Z-A · 完整正作索引</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- 21 款主系列 -->
+                <a href="pokemon-winds-waves.html" class="card-hover bg-gradient-to-br from-cyan-50 to-blue-100 rounded-2xl p-5 border-2 border-cyan-200 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/131.png" alt="拉普拉斯" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/131.png'">
+                        <span class="heat-badge heat-5">★★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 风浪</h3>
+                    <p class="text-xs text-slate-500 mb-2">Pokémon Winds & Waves</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-cyan-100 text-cyan-800 px-2 py-0.5 rounded">第十世代</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2026</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Switch 2</span>
+                    </div>
+                </a>
+                <a href="pokemon-scarlet-violet.html" class="card-hover bg-gradient-to-br from-orange-50 to-purple-100 rounded-2xl p-5 border-2 border-purple-200 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/1008.png" alt="密勒顿" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/1008.png'">
+                        <span class="heat-badge heat-5">★★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 朱 / 紫</h3>
+                    <p class="text-xs text-slate-500 mb-2">Pokémon Scarlet & Violet</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded">第九世代</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2022</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Switch</span>
+                    </div>
+                </a>
+                <a href="pokemon-legends-za.html" class="card-hover bg-gradient-to-br from-emerald-50 to-teal-100 rounded-2xl p-5 border-2 border-emerald-200 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/718.png" alt="基格尔德" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/718.png'">
+                        <span class="heat-badge heat-4">★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 传说 Z-A</h3>
+                    <p class="text-xs text-slate-500 mb-2">Pokémon Legends: Z-A</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">传说系列</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2025</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Switch</span>
+                    </div>
+                </a>
+                <a href="pokemon-legends-arceus.html" class="card-hover bg-gradient-to-br from-stone-50 to-amber-100 rounded-2xl p-5 border-2 border-stone-300 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/493.png" alt="阿尔宙斯" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/493.png'">
+                        <span class="heat-badge heat-4">★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 传说 阿尔宙斯</h3>
+                    <p class="text-xs text-slate-500 mb-2">Pokémon Legends: Arceus</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-stone-200 text-stone-800 px-2 py-0.5 rounded">传说系列</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2022</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Switch</span>
+                    </div>
+                </a>
+                <a href="pokemon-brilliant-diamond-shining-pearl.html" class="card-hover bg-gradient-to-br from-yellow-50 to-pink-100 rounded-2xl p-5 border-2 border-yellow-200 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/484.png" alt="帕路奇亚" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/484.png'">
+                        <span class="heat-badge heat-4">★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 晶灿钻石 / 灿亮珍珠</h3>
+                    <p class="text-xs text-slate-500 mb-2">Brilliant Diamond & Shining Pearl</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded">第四世代复刻</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2021</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Switch</span>
+                    </div>
+                </a>
+                <a href="pokemon-sword-shield.html" class="card-hover bg-gradient-to-br from-red-50 to-blue-100 rounded-2xl p-5 border-2 border-blue-200 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/888.png" alt="苍响" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/888.png'">
+                        <span class="heat-badge heat-5">★★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 剑 / 盾</h3>
+                    <p class="text-xs text-slate-500 mb-2">Pokémon Sword & Shield</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded">第八世代</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2019</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Switch</span>
+                    </div>
+                </a>
+                <a href="pokemon-lets-go.html" class="card-hover bg-gradient-to-br from-pink-50 to-yellow-100 rounded-2xl p-5 border-2 border-pink-200 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/133.png" alt="伊布" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/133.png'">
+                        <span class="heat-badge heat-4">★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Let's Go! 皮卡丘 / 伊布</h3>
+                    <p class="text-xs text-slate-500 mb-2">Let's Go, Pikachu/Eevee!</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-pink-100 text-pink-800 px-2 py-0.5 rounded">第一世代复刻</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2018</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Switch</span>
+                    </div>
+                </a>
+                <a href="pokemon-ultra-sun-moon.html" class="card-hover bg-gradient-to-br from-orange-50 to-yellow-100 rounded-2xl p-5 border-2 border-orange-200 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/800.png" alt="奈克洛兹玛" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/800.png'">
+                        <span class="heat-badge heat-4">★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 究极太阳 / 究极月亮</h3>
+                    <p class="text-xs text-slate-500 mb-2">Ultra Sun & Ultra Moon</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-orange-100 text-orange-800 px-2 py-0.5 rounded">第七世代强化</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2017</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">3DS</span>
+                    </div>
+                </a>
+                <a href="pokemon-sun-moon.html" class="card-hover bg-gradient-to-br from-yellow-50 to-blue-100 rounded-2xl p-5 border-2 border-yellow-200 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/791.png" alt="索尔迦雷欧" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/791.png'">
+                        <span class="heat-badge heat-4">★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 太阳 / 月亮</h3>
+                    <p class="text-xs text-slate-500 mb-2">Pokémon Sun & Moon</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded">第七世代</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2016</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">3DS</span>
+                    </div>
+                </a>
+                <a href="pokemon-oras.html" class="card-hover bg-gradient-to-br from-red-50 to-blue-100 rounded-2xl p-5 border-2 border-red-200 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/383.png" alt="固拉多" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/383.png'">
+                        <span class="heat-badge heat-4">★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 欧米伽红宝石 / 蓝宝石</h3>
+                    <p class="text-xs text-slate-500 mb-2">Omega Ruby & Alpha Sapphire</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-red-100 text-red-800 px-2 py-0.5 rounded">第三世代复刻</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2014</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">3DS</span>
+                    </div>
+                </a>
+                <a href="pokemon-xy.html" class="card-hover bg-gradient-to-br from-blue-50 to-purple-100 rounded-2xl p-5 border-2 border-blue-200 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/716.png" alt="哲尔尼亚斯" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/716.png'">
+                        <span class="heat-badge heat-4">★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 X / Y</h3>
+                    <p class="text-xs text-slate-500 mb-2">Pokémon X & Y</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded">第六世代</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2013</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">3DS</span>
+                    </div>
+                </a>
+                <a href="pokemon-black2-white2.html" class="card-hover bg-gradient-to-br from-stone-100 to-stone-300 rounded-2xl p-5 border-2 border-stone-300 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/646.png" alt="酋雷姆" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/646.png'">
+                        <span class="heat-badge heat-3">★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 黑 2 / 白 2</h3>
+                    <p class="text-xs text-slate-500 mb-2">Black 2 & White 2</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-stone-200 text-stone-800 px-2 py-0.5 rounded">第五世代续作</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2012</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">NDS</span>
+                    </div>
+                </a>
+                <a href="pokemon-black-white.html" class="card-hover bg-gradient-to-br from-slate-100 to-stone-200 rounded-2xl p-5 border-2 border-slate-300 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/644.png" alt="捷克罗姆" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/644.png'">
+                        <span class="heat-badge heat-4">★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 黑 / 白</h3>
+                    <p class="text-xs text-slate-500 mb-2">Pokémon Black & White</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-slate-200 text-slate-800 px-2 py-0.5 rounded">第五世代</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2010</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">NDS</span>
+                    </div>
+                </a>
+                <a href="pokemon-heartgold-soulsilver.html" class="card-hover bg-gradient-to-br from-yellow-50 to-stone-100 rounded-2xl p-5 border-2 border-yellow-200 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/249.png" alt="洛奇亚" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/249.png'">
+                        <span class="heat-badge heat-4">★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 心金 / 魂银</h3>
+                    <p class="text-xs text-slate-500 mb-2">HeartGold & SoulSilver</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded">第二世代复刻</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2009</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">NDS</span>
+                    </div>
+                </a>
+                <a href="pokemon-platinum.html" class="card-gradient bg-gradient-to-br from-cyan-50 to-gray-100 rounded-2xl p-5 border-2 border-cyan-200 block card-hover">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/487.png" alt="骑拉帝纳" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/487.png'">
+                        <span class="heat-badge heat-3">★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 白金</h3>
+                    <p class="text-xs text-slate-500 mb-2">Pokémon Platinum</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-cyan-100 text-cyan-800 px-2 py-0.5 rounded">第四世代强化</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2008</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">NDS</span>
+                    </div>
+                </a>
+                <a href="pokemon-diamond-pearl.html" class="card-hover bg-gradient-to-br from-pink-50 to-blue-100 rounded-2xl p-5 border-2 border-pink-200 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/483.png" alt="帝牙卢卡" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/483.png'">
+                        <span class="heat-badge heat-4">★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 钻石 / 珍珠</h3>
+                    <p class="text-xs text-slate-500 mb-2">Pokémon Diamond & Pearl</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-pink-100 text-pink-800 px-2 py-0.5 rounded">第四世代</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2006</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">NDS</span>
+                    </div>
+                </a>
+                <a href="pokemon-firered-leafgreen.html" class="card-hover bg-gradient-to-br from-red-50 to-green-100 rounded-2xl p-5 border-2 border-red-200 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/6.png" alt="喷火龙" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/6.png'">
+                        <span class="heat-badge heat-4">★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 火红 / 叶绿</h3>
+                    <p class="text-xs text-slate-500 mb-2">FireRed & LeafGreen</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-red-100 text-red-800 px-2 py-0.5 rounded">第一世代复刻</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2004</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">GBA</span>
+                    </div>
+                </a>
+                <a href="pokemon-ruby-sapphire-emerald.html" class="card-hover bg-gradient-to-br from-red-50 to-blue-100 rounded-2xl p-5 border-2 border-emerald-200 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/384.png" alt="烈空坐" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/384.png'">
+                        <span class="heat-badge heat-4">★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 红宝石 / 蓝宝石 / 绿宝石</h3>
+                    <p class="text-xs text-slate-500 mb-2">Ruby / Sapphire / Emerald</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">第三世代</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2002-04</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">GBA</span>
+                    </div>
+                </a>
+                <a href="pokemon-crystal.html" class="card-hover bg-gradient-to-br from-cyan-50 to-blue-100 rounded-2xl p-5 border-2 border-cyan-200 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/245.png" alt="水君" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/245.png'">
+                        <span class="heat-badge heat-3">★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 水晶版</h3>
+                    <p class="text-xs text-slate-500 mb-2">Pokémon Crystal</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-cyan-100 text-cyan-800 px-2 py-0.5 rounded">第二世代强化</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2000</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">GBC</span>
+                    </div>
+                </a>
+                <a href="pokemon-gold-silver.html" class="card-hover bg-gradient-to-br from-yellow-50 to-stone-100 rounded-2xl p-5 border-2 border-yellow-200 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/250.png" alt="凤王" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/250.png'">
+                        <span class="heat-badge heat-5">★★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 金 / 银</h3>
+                    <p class="text-xs text-slate-500 mb-2">Pokémon Gold & Silver</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded">第二世代</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">1999</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">GBC</span>
+                    </div>
+                </a>
+                <a href="pokemon-red-blue-yellow.html" class="card-hover bg-gradient-to-br from-red-50 to-yellow-100 rounded-2xl p-5 border-2 border-red-200 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/1.png" alt="妙蛙种子" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/1.png'">
+                        <span class="heat-badge heat-5">★★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 红 / 蓝 / 黄</h3>
+                    <p class="text-xs text-slate-500 mb-2">Red / Blue / Yellow</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-red-100 text-red-800 px-2 py-0.5 rounded">初代起源</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">1996</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">GB</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 热门衍生 -->
+    <section id="hot" class="category-anchor py-16 bg-gradient-to-b from-yellow-50 to-orange-50">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="text-center mb-12">
+                <span class="text-orange-600 font-bold text-sm tracking-widest">CATEGORY 02 · 热门衍生</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-1">热 门 衍 生 · 7 款</h2>
+                <p class="text-slate-500 mt-2">现象级衍生作品 · 现役运营 / 高人气作品</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <a href="pokemon-go.html" class="card-hover bg-gradient-to-br from-yellow-100 to-red-100 rounded-2xl p-5 border-2 border-yellow-300 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/25.png" alt="皮卡丘" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/25.png'">
+                        <span class="heat-badge heat-5">★★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 GO</h3>
+                    <p class="text-xs text-slate-500 mb-2">Pokémon GO</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-red-100 text-red-800 px-2 py-0.5 rounded">AR 实景</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2016</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Mobile</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">全球 10 亿+ 下载</p>
+                </a>
+                <a href="pokemon-unite.html" class="card-hover bg-gradient-to-br from-orange-100 to-purple-100 rounded-2xl p-5 border-2 border-orange-300 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/807.png" alt="捷拉奥拉" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/807.png'">
+                        <span class="heat-badge heat-5">★★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦大集结</h3>
+                    <p class="text-xs text-slate-500 mb-2">Pokémon UNITE</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-orange-100 text-orange-800 px-2 py-0.5 rounded">MOBA</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2021</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">三平台</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">首款 MOBA 公平竞技</p>
+                </a>
+                <a href="smash-bros.html" class="card-hover bg-gradient-to-br from-red-100 to-yellow-100 rounded-2xl p-5 border-2 border-red-300 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/150.png" alt="超梦" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/150.png'">
+                        <span class="heat-badge heat-5">★★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">任天堂明星大乱斗 SP</h3>
+                    <p class="text-xs text-slate-500 mb-2">Super Smash Bros. Ultimate</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-red-100 text-red-800 px-2 py-0.5 rounded">格斗</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2018</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Switch</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">全 89 名角色大集结</p>
+                </a>
+                <a href="pokemon-champions.html" class="card-hover bg-gradient-to-br from-blue-100 to-purple-100 rounded-2xl p-5 border-2 border-blue-300 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/448.png" alt="路卡利欧" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/448.png'">
+                        <span class="heat-badge heat-4">★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 冠军</h3>
+                    <p class="text-xs text-slate-500 mb-2">Pokémon Champions</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded">对战</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2025</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Switch 2</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">跨平台对战新作</p>
+                </a>
+                <a href="pokemon-pokopia.html" class="card-hover bg-gradient-to-br from-pink-100 to-yellow-100 rounded-2xl p-5 border-2 border-pink-300 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/175.png" alt="波克比" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/175.png'">
+                        <span class="heat-badge heat-3">★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">宝可梦 Poképia</h3>
+                    <p class="text-xs text-slate-500 mb-2">Pokémon Pokpia</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-pink-100 text-pink-800 px-2 py-0.5 rounded">休闲社交</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2026</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Switch 2</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">全新休闲冒险乐园</p>
+                </a>
+                <a href="detective-pikachu.html" class="card-hover bg-gradient-to-br from-amber-100 to-yellow-100 rounded-2xl p-5 border-2 border-amber-300 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/26.png" alt="雷丘" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/26.png'">
+                        <span class="heat-badge heat-4">★★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">大侦探皮卡丘 Returns</h3>
+                    <p class="text-xs text-slate-500 mb-2">Detective Pikachu Returns</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded">冒险解谜</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2023</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Switch</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">莱姆市探案录续作</p>
+                </a>
+                <a href="pokemon-mystery-dungeon.html" class="card-hover bg-gradient-to-br from-purple-100 to-blue-100 rounded-2xl p-5 border-2 border-purple-300 block">
+                    <div class="flex justify-between items-start mb-2">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/25.png" alt="皮卡丘" loading="lazy" class="w-14 h-14 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/25.png'">
+                        <span class="heat-badge heat-3">★★★</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">不可思议迷宫救助队 DX</h3>
+                    <p class="text-xs text-slate-500 mb-2">Mystery Dungeon: Rescue Team DX</p>
+                    <div class="flex flex-wrap gap-1 text-xs">
+                        <span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded">迷宫 RPG</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">2020</span>
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Switch</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">变成宝可梦的奇幻冒险</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 衍生大全 -->
+    <section id="spinoff" class="category-anchor py-16 bg-white">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="text-center mb-12">
+                <span class="text-blue-700 font-bold text-sm tracking-widest">CATEGORY 03 · 衍生大全</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-1">衍 生 大 全 · 40+ 款</h2>
+                <p class="text-slate-500 mt-2">系列 30 年间所有衍生外传作品 · 详请待补</p>
+            </div>
+
+            <!-- 子分类：不可思议迷宫系列 -->
+            <div class="mb-10">
+                <h3 class="text-xl font-extrabold text-purple-700 mb-4 flex items-center gap-2">
+                    <i class="fas fa-dungeon"></i> 不可思议迷宫系列 (5)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="card-hover bg-gradient-to-br from-purple-50 to-blue-50 rounded-xl p-4 border border-purple-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/25.png" alt="皮卡丘" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/25.png'">
+                            <span class="heat-badge heat-2">★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">赤之 / 青之救助队</h4>
+                        <p class="text-xs text-slate-500 mb-2">Red/Blue Rescue Team</p>
+                        <div class="text-xs text-slate-600">迷宫RPG · 2005 · GBA/NDS</div>
+                        <div class="mt-2 text-xs text-purple-600 font-semibold">详情待补</div>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-purple-50 to-amber-50 rounded-xl p-4 border border-purple-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/134.png" alt="水伊布" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/134.png'">
+                            <span class="heat-badge heat-2">★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">时之 / 暗之探险队</h4>
+                        <p class="text-xs text-slate-500 mb-2">Time/Darkness Expedition</p>
+                        <div class="text-xs text-slate-600">迷宫RPG · 2007 · NDS</div>
+                        <div class="mt-2 text-xs text-purple-600 font-semibold">详情待补</div>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-amber-50 to-yellow-50 rounded-xl p-4 border border-amber-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/149.png" alt="快龙" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/149.png'">
+                            <span class="heat-badge heat-2">★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">空之探险队</h4>
+                        <p class="text-xs text-slate-500 mb-2">Sky Expedition</p>
+                        <div class="text-xs text-slate-600">迷宫RPG · 2009 · NDS</div>
+                        <div class="mt-2 text-xs text-purple-600 font-semibold">详情待补</div>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl p-4 border border-blue-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/494.png" alt="比克提尼" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/494.png'">
+                            <span class="heat-badge heat-2">★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">极之门</h4>
+                        <p class="text-xs text-slate-500 mb-2">Gates to Infinity</p>
+                        <div class="text-xs text-slate-600">迷宫RPG · 2012 · 3DS</div>
+                        <div class="mt-2 text-xs text-purple-600 font-semibold">详情待补</div>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-4 border border-purple-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/491.png" alt="达克莱伊" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/491.png'">
+                            <span class="heat-badge heat-3">★★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">超不可思议迷宫</h4>
+                        <p class="text-xs text-slate-500 mb-2">Super Mystery Dungeon</p>
+                        <div class="text-xs text-slate-600">迷宫RPG · 2015 · 3DS</div>
+                        <div class="mt-2 text-xs text-purple-600 font-semibold">详情待补</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 子分类：竞技场/对战系列 -->
+            <div class="mb-10">
+                <h3 class="text-xl font-extrabold text-red-700 mb-4 flex items-center gap-2">
+                    <i class="fas fa-trophy"></i> 竞技场 / 对战系列 (6)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="card-hover bg-gradient-to-br from-red-50 to-orange-50 rounded-xl p-4 border border-red-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/62.png" alt="蚊香泳士" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/62.png'">
+                            <span class="heat-badge heat-2">★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">宝可梦竞技场</h4>
+                        <p class="text-xs text-slate-500 mb-2">Pokemon Stadium</p>
+                        <div class="text-xs text-slate-600">3D对战 · 1999 · N64</div>
+                        <div class="mt-2 text-xs text-red-600 font-semibold">详情待补</div>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl p-4 border border-blue-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/475.png" alt="艾路雷朵" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/475.png'">
+                            <span class="heat-badge heat-3">★★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">宝可梦拳 POKKÉN</h4>
+                        <p class="text-xs text-slate-500 mb-2">Pokkén Tournament DX</p>
+                        <div class="text-xs text-slate-600">格斗 · 2017 · Switch</div>
+                        <div class="mt-2 text-xs text-red-600 font-semibold">详情待补</div>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-slate-50 to-gray-100 rounded-xl p-4 border border-slate-300">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/146.png" alt="火焰鸟" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/146.png'">
+                            <span class="heat-badge heat-2">★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">圆形竞技场</h4>
+                        <p class="text-xs text-slate-500 mb-2">Pokemon Colosseum</p>
+                        <div class="text-xs text-slate-600">RPG对战 · 2003 · NGC</div>
+                        <div class="mt-2 text-xs text-red-600 font-semibold">详情待补</div>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-slate-50 to-purple-50 rounded-xl p-4 border border-slate-300">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/94.png" alt="耿鬼" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/94.png'">
+                            <span class="heat-badge heat-2">★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">XD 暗黑旋风</h4>
+                        <p class="text-xs text-slate-500 mb-2">XD: Gale of Darkness</p>
+                        <div class="text-xs text-slate-600">RPG对战 · 2005 · NGC</div>
+                        <div class="mt-2 text-xs text-red-600 font-semibold">详情待补</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 子分类：牧场/摄影/其他主机作品 -->
+            <div class="mb-10">
+                <h3 class="text-xl font-extrabold text-green-700 mb-4 flex items-center gap-2">
+                    <i class="fas fa-camera-retro"></i> 牧场 / 摄影 / 主机衍生 (6)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="card-hover bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 border border-green-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/128.png" alt="肯泰罗" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/128.png'">
+                            <span class="heat-badge heat-2">★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">大家的宝可梦牧场</h4>
+                        <p class="text-xs text-slate-500 mb-2">My Pokemon Ranch</p>
+                        <div class="text-xs text-slate-600">牧场养成 · 2008 · Wii</div>
+                        <div class="mt-2 text-xs text-green-600 font-semibold">详情待补</div>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-yellow-50 to-amber-50 rounded-xl p-4 border border-yellow-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/151.png" alt="梦幻" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/151.png'">
+                            <span class="heat-badge heat-3">★★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">新宝可梦快照</h4>
+                        <p class="text-xs text-slate-500 mb-2">New Pokemon Snap</p>
+                        <div class="text-xs text-slate-600">摄影 · 2021 · Switch</div>
+                        <div class="mt-2 text-xs text-green-600 font-semibold">详情待补</div>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-orange-50 to-red-50 rounded-xl p-4 border border-orange-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/132.png" alt="百变怪" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/132.png'">
+                            <span class="heat-badge heat-2">★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">一起来宝可梦公园</h4>
+                        <p class="text-xs text-slate-500 mb-2">PokePark Wii</p>
+                        <div class="text-xs text-slate-600">冒险 · 2009 · Wii</div>
+                        <div class="mt-2 text-xs text-green-600 font-semibold">详情待补</div>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-amber-50 to-yellow-50 rounded-xl p-4 border border-amber-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/445.png" alt="烈咬陆鲨" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/445.png'">
+                            <span class="heat-badge heat-2">★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">宝可梦信长的野望</h4>
+                        <p class="text-xs text-slate-500 mb-2">Pokemon Conquest</p>
+                        <div class="text-xs text-slate-600">战国SRPG · 2012 · NDS</div>
+                        <div class="mt-2 text-xs text-green-600 font-semibold">详情待补</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 子分类：手游系列 -->
+            <div class="mb-10">
+                <h3 class="text-xl font-extrabold text-blue-700 mb-4 flex items-center gap-2">
+                    <i class="fas fa-mobile-screen-button"></i> 手机游戏系列 (8)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="card-hover bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 border border-blue-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/380.png" alt="拉帝亚斯" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/380.png'">
+                            <span class="heat-badge heat-3">★★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">宝可梦大师 EX</h4>
+                        <p class="text-xs text-slate-500 mb-2">Pokemon Masters EX</p>
+                        <div class="text-xs text-slate-600">3v3对战 · 2019 · 手机</div>
+                        <div class="mt-2 text-xs text-blue-600 font-semibold">详情待补</div>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 border border-amber-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/113.png" alt="吉利蛋" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/113.png'">
+                            <span class="heat-badge heat-2">★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">宝可梦咖啡厅</h4>
+                        <p class="text-xs text-slate-500 mb-2">Pokemon Cafe ReMix</p>
+                        <div class="text-xs text-slate-600">消除 · 2020 · 手机</div>
+                        <div class="mt-2 text-xs text-blue-600 font-semibold">详情待补</div>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-indigo-50 to-blue-50 rounded-xl p-4 border border-indigo-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/143.png" alt="卡比兽" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/143.png'">
+                            <span class="heat-badge heat-2">★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">宝可梦睡眠</h4>
+                        <p class="text-xs text-slate-500 mb-2">Pokemon Sleep</p>
+                        <div class="text-xs text-slate-600">睡眠养成 · 2023 · 手机</div>
+                        <div class="mt-2 text-xs text-blue-600 font-semibold">详情待补</div>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-cyan-50 to-blue-50 rounded-xl p-4 border border-cyan-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/135.png" alt="雷伊布" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/135.png'">
+                            <span class="heat-badge heat-3">★★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">宝可梦消消乐</h4>
+                        <p class="text-xs text-slate-500 mb-2">Pokemon Shuffle</p>
+                        <div class="text-xs text-slate-600">三消 · 2015 · 3DS/手机</div>
+                        <div class="mt-2 text-xs text-blue-600 font-semibold">详情待补</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 子分类：其他衍生 -->
+            <div class="mb-10">
+                <h3 class="text-xl font-extrabold text-slate-700 mb-4 flex items-center gap-2">
+                    <i class="fas fa-layer-group"></i> 其他衍生作品 (5+)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="card-hover bg-gradient-to-br from-slate-50 to-blue-50 rounded-xl p-4 border border-slate-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/25.png" alt="皮卡丘" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/25.png'">
+                            <span class="heat-badge heat-2">★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">宝可梦护林员</h4>
+                        <p class="text-xs text-slate-500 mb-2">Pokemon Ranger</p>
+                        <div class="text-xs text-slate-600">动作RPG · 2006 · NDS</div>
+                        <div class="mt-2 text-xs text-slate-600 font-semibold">详情待补</div>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-pink-50 to-purple-50 rounded-xl p-4 border border-pink-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/100.png" alt="雷电球" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/100.png'">
+                            <span class="heat-badge heat-1">★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">宝可梦弹珠台</h4>
+                        <p class="text-xs text-slate-500 mb-2">Pokemon Pinball</p>
+                        <div class="text-xs text-slate-600">弹珠 · 1999 · GBC</div>
+                        <div class="mt-2 text-xs text-slate-600 font-semibold">详情待补</div>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-4 border border-emerald-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/439.png" alt="魔尼尼" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/439.png'">
+                            <span class="heat-badge heat-1">★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">宝可梦方块</h4>
+                        <p class="text-xs text-slate-500 mb-2">Pokemon Trozei</p>
+                        <div class="text-xs text-slate-600">益智 · 2005 · NDS</div>
+                        <div class="mt-2 text-xs text-slate-600 font-semibold">详情待补</div>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-violet-50 to-indigo-50 rounded-xl p-4 border border-violet-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/37.png" alt="六尾" loading="lazy" class="w-12 h-12 mb-1 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/37.png'">
+                            <span class="heat-badge heat-2">★★</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">宝可梦快照</h4>
+                        <p class="text-xs text-slate-500 mb-2">Pokemon Snap</p>
+                        <div class="text-xs text-slate-600">摄影 · 1999 · N64</div>
+                        <div class="mt-2 text-xs text-slate-600 font-semibold">详情待补</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 下载CTA -->
+    <section id="download" class="py-16 bg-gradient-to-br from-slate-900 to-blue-900 text-white relative overflow-hidden">
+        <div class="container mx-auto px-4 max-w-5xl relative z-10 text-center">
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-4">全部 60+ 款宝可梦游戏</h2>
+            <p class="text-base md:text-lg text-slate-300 mb-8">国服 / 国际服 双通道官方下载入口</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 bg-red-600 text-white px-10 py-4 rounded-full font-extrabold text-lg shadow-2xl hover:scale-105 transition-transform">
+                    <i class="fas fa-flag"></i>
+                    <div class="text-left">
+                        <div class="text-xs opacity-90 font-normal">国服官方</div>
+                        <div>立即下载</div>
+                    </div>
+                </a>
+                <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 bg-blue-600 text-white px-10 py-4 rounded-full font-extrabold text-lg shadow-2xl hover:scale-105 transition-transform">
+                    <i class="fas fa-globe"></i>
+                    <div class="text-left">
+                        <div class="text-xs opacity-90 font-normal">国际服</div>
+                        <div>立即下载</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="bg-slate-900 text-white py-10">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-gamepad text-2xl text-yellow-400"></i>
+                    <span class="text-lg font-extrabold text-red-500">宝可梦游戏大全</span>
+                </div>
+                <a href="index.html" class="text-sm text-gray-400 hover:text-white">← 返回首页宝可梦大全</a>
+            </div>
+            <div class="border-t border-gray-700 pt-6 text-center text-xs text-gray-500">
+                <p>© 2026 www.aezscs.com · Pokémon 是 Nintendo / Game Freak / The Pokémon Company 的注册商标</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 浮动下载按钮 -->
+    <div class="fixed bottom-4 right-4 z-40 flex flex-col gap-2">
+        <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="bg-red-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform" title="国服下载" aria-label="国服下载按钮">
+            <i class="fas fa-download text-xl"></i>
+        </a>
+        <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform" title="国际服下载" aria-label="国际服下载按钮">
+            <i class="fas fa-globe text-xl"></i>
+        </a>
+    </div>
+</body>
+</html>

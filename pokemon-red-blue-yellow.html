@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宝可梦红蓝黄(Pokemon Red Blue Yellow)下载_GBC第一世代情怀经典_销量3138万-aezscs</title>
+    <meta name="description" content="宝可梦红蓝黄是1996年GameBoy第一世代正作，IP起源全球销量3138万，御三家妙蛙种子小火龙杰尼龟。">
+    <meta name="keywords" content="宝可梦红,宝可梦蓝,宝可梦黄,宝可梦红蓝黄下载,Pokemon Red,Pokemon Blue,Pokemon Yellow,宝可梦第一世代,关都地区,御三家妙蛙种子,小火龙,杰尼龟">
+    <meta name="author" content="aezscs宝可梦游戏大全">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="宝可梦红蓝黄(Pokemon Red Blue Yellow)下载_GBC第一世代情怀经典_销量3138万-aezscs">
+    <meta property="og:description" content="宝可梦红蓝黄是1996年GameBoy第一世代正作，IP起源全球销量3138万，御三家妙蛙种子小火龙杰尼龟。">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:url" content="https://www.aezscs.com/pokemon-red-blue-yellow.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="宝可梦红蓝黄(Pokemon Red Blue Yellow)下载_GBC第一世代情怀经典_销量3138万-aezscs">
+    <meta name="twitter:description" content="宝可梦红蓝黄是1996年GameBoy第一世代正作，IP起源全球销量3138万，御三家妙蛙种子小火龙杰尼龟。">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect width='16' height='7' fill='%23EE1515'/><rect y='9' width='16' height='7' fill='%23F0F0F0'/><rect y='7' width='16' height='2' fill='%23000'/><rect x='6' y='6' width='4' height='4' fill='%23000'/><rect x='7' y='7' width='2' height='2' fill='%23F0F0F0'/></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* 红蓝黄主题：GBA复古像素RGB原色 */
+        :root {
+            --gb-red: #EE1515;
+            --gb-blue: #1F4D8C;
+            --gb-yellow: #FFCB05;
+            --gb-dark: #0F0F1B;
+            --gb-screen: #9BBC0F;
+            --gb-screen-dark: #306230;
+            --gb-paper: #F4F4F4;
+        }
+        body {
+            background: #0F0F1B;
+            font-family: 'Courier New', Courier, monospace;
+            color: #F4F4F4;
+        }
+        .pixel-font { font-family: 'Press Start 2P', 'Courier New', monospace; }
+        /* CRT扫描线 */
+        .crt-scanlines {
+            position: relative;
+        }
+        .crt-scanlines::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0,0,0,0.18) 0px,
+                rgba(0,0,0,0.18) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+            pointer-events: none;
+            z-index: 2;
+        }
+        @keyframes scan-move {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        .scan-bar {
+            position: absolute;
+            left: 0; right: 0;
+            height: 8%;
+            background: linear-gradient(180deg, transparent, rgba(255,255,255,0.06), transparent);
+            animation: scan-move 6s linear infinite;
+            pointer-events: none;
+            z-index: 3;
+        }
+        /* 像素方格背景 */
+        .pixel-grid {
+            background-image:
+                linear-gradient(rgba(255,203,5,0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,203,5,0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .rgb-hero {
+            background:
+                linear-gradient(135deg, rgba(238,21,21,0.25) 0%, transparent 40%),
+                linear-gradient(225deg, rgba(31,77,140,0.3) 0%, transparent 40%),
+                radial-gradient(circle at 50% 0%, rgba(255,203,5,0.15) 0%, transparent 50%),
+                #0F0F1B;
+        }
+        /* 像素硬边框 + 偏移阴影 */
+        .pixel-box {
+            border: 4px solid #0F0F1B;
+            box-shadow: 6px 6px 0 #000, inset 0 0 0 2px rgba(255,255,255,0.15);
+        }
+        .card-hover {
+            transition: transform 0.18s steps(2), box-shadow 0.18s steps(2);
+        }
+        .card-hover:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 10px 10px 0 #EE1515, inset 0 0 0 2px rgba(255,255,255,0.2);
+        }
+        .btn-hover { transition: transform 0.12s steps(2), box-shadow 0.12s steps(2); }
+        .btn-hover:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 6px 6px 0 #000;
+        }
+        html { scroll-behavior: smooth; }
+        image-rendering: pixelated;
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .blink { animation: blink 1s steps(1) infinite; }
+        @keyframes float-pix {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .float-pix { animation: float-pix 2s steps(2) infinite; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up { animation: fadeUp 0.7s ease-out forwards; }
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid var(--gb-yellow);
+            outline-offset: 2px;
+        }
+        .pixel-divider {
+            height: 4px;
+            background: repeating-linear-gradient(90deg, #EE1515 0 8px, #FFCB05 8px 16px, #1F4D8C 16px 24px);
+        }
+    </style>
+<link rel="canonical" href="https://www.aezscs.com/pokemon-red-blue-yellow.html">
+</head>
+<body class="antialiased">
+
+    <!-- 顶部导航 -->
+    <nav class="sticky top-0 z-50 bg-[#0F0F1B] border-b-4 border-[#FFCB05] crt-scanlines">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center max-w-7xl">
+            <a href="index.html" class="flex items-center gap-2">
+                <!-- 像素精灵球 -->
+                <svg role="img" aria-label="宝可梦红蓝黄装饰图形" class="h-8 w-8" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                    <rect width="16" height="7" fill="#EE1515"/>
+                    <rect y="9" width="16" height="7" fill="#F0F0F0"/>
+                    <rect y="7" width="16" height="2" fill="#000"/>
+                    <rect x="6" y="6" width="4" height="4" fill="#000"/>
+                    <rect x="7" y="7" width="2" height="2" fill="#FFCB05"/>
+                </svg>
+                <span class="pixel-font text-sm text-[#FFCB05]">R/B/Y</span>
+            </a>
+            <ul class="hidden md:flex items-center gap-5 text-xs pixel-font">
+                <li><a href="index.html" class="text-gray-300 hover:text-[#EE1515]">HOME</a></li>
+                <li><a href="#intro" class="text-gray-300 hover:text-[#EE1515]">INTRO</a></li>
+                <li><a href="#starters" class="text-gray-300 hover:text-[#EE1515]">STARTERS</a></li>
+                <li><a href="#rocket" class="text-gray-300 hover:text-[#EE1515]">TEAM ROCKET</a></li>
+                <li><a href="#download" class="text-gray-300 hover:text-[#EE1515]">DOWNLOAD</a></li>
+            </ul>
+            <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="bg-[#EE1515] text-white px-4 py-2 pixel-font text-xs btn-hover flex items-center gap-2 border-2 border-white">
+                <i class="fas fa-download"></i> 国服下载
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero: Game Boy 掌机屏幕风 -->
+    <header class="relative rgb-hero text-white overflow-hidden crt-scanlines">
+        <div class="absolute inset-0 pixel-grid opacity-60"></div>
+        <div class="scan-bar"></div>
+
+        <!-- Game Boy 掌机剪影装饰 -->
+        <div class="absolute -right-10 top-10 opacity-10 hidden lg:block float-pix">
+            <svg role="img" aria-label="宝可梦红蓝黄装饰图形" width="320" height="420" viewBox="0 0 100 130" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="5" y="5" width="90" height="120" rx="6" fill="#D8D8C0" stroke="#000" stroke-width="2"/>
+                <rect x="15" y="15" width="70" height="50" fill="#9BBC0F" stroke="#000" stroke-width="2"/>
+                <circle cx="35" cy="90" r="6" fill="#333"/>
+                <circle cx="65" cy="85" r="3" fill="#333"/>
+                <circle cx="72" cy="95" r="3" fill="#333"/>
+                <rect x="28" y="100" width="6" height="14" fill="#333"/>
+                <rect x="22" y="106" width="18" height="6" fill="#333"/>
+            </svg>
+        </div>
+
+        <!-- 飘浮像素宝可梦emoji -->
+        <div class="absolute top-24 left-1/4 text-4xl float-pix opacity-70" style="animation-delay: 0.3s;">👾</div>
+        <div class="absolute bottom-32 right-1/4 text-3xl float-pix opacity-70" style="animation-delay: 0.8s;">🕹️</div>
+
+        <div class="container mx-auto px-4 max-w-7xl relative z-10 py-16 md:py-24">
+            <div class="max-w-3xl fade-up">
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="bg-[#EE1515] text-white px-3 py-1.5 pixel-font text-[10px] border-2 border-white">RED</span>
+                    <span class="bg-[#1F4D8C] text-white px-3 py-1.5 pixel-font text-[10px] border-2 border-white">BLUE</span>
+                    <span class="bg-[#FFCB05] text-[#0F0F1B] px-3 py-1.5 pixel-font text-[10px] border-2 border-white">YELLOW</span>
+                    <span class="bg-[#0F0F1B] text-[#9BBC0F] px-3 py-1.5 pixel-font text-[10px] border-2 border-[#9BBC0F]">GAME BOY 1996</span>
+                </div>
+                <h1 class="pixel-font text-3xl md:text-5xl mb-5 leading-tight" style="text-shadow: 4px 4px 0 #EE1515;">
+                    宝可梦<br>红 / 蓝 / 黄
+                </h1>
+                <p class="pixel-font text-sm md:text-base mb-3 text-[#FFCB05]">POKÉMON RED / BLUE / YELLOW</p>
+                <p class="text-sm md:text-base mb-8 leading-relaxed text-gray-300 max-w-2xl">
+                    1996 年 Game Boy 平台诞生，宝可梦 IP 一切的起源。在关都地区，从大木博士手中领取御三家，挑战 8 道馆，对抗火箭队，成为宝可梦联盟冠军。红蓝全球销量 3138 万，黄版皮卡丘一路跟随。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-[#EE1515] text-white px-8 py-4 pixel-font text-sm btn-hover border-4 border-white">
+                        <i class="fas fa-flag"></i> 国服下载
+                    </a>
+                    <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-[#1F4D8C] text-white px-8 py-4 pixel-font text-sm btn-hover border-4 border-white">
+                        <i class="fas fa-globe"></i> 国际服下载
+                    </a>
+                </div>
+                <p class="pixel-font text-[10px] mt-6 text-[#9BBC0F] blink">▶ PRESS START</p>
+            </div>
+        </div>
+        <div class="pixel-divider"></div>
+    </header>
+
+    <!-- 销量数据带 -->
+    <section class="py-10 bg-[#1a1a2e] border-b-4 border-[#FFCB05]">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="pixel-box bg-[#0F0F1B] p-4">
+                    <div class="pixel-font text-xl md:text-2xl text-[#EE1515] mb-1">3138万</div>
+                    <div class="text-[10px] text-gray-400">红蓝销量</div>
+                </div>
+                <div class="pixel-box bg-[#0F0F1B] p-4">
+                    <div class="pixel-font text-xl md:text-2xl text-[#FFCB05] mb-1">1464万</div>
+                    <div class="text-[10px] text-gray-400">黄版销量</div>
+                </div>
+                <div class="pixel-box bg-[#0F0F1B] p-4">
+                    <div class="pixel-font text-xl md:text-2xl text-[#1F4D8C] mb-1">15-25万</div>
+                    <div class="text-[10px] text-gray-400">Google月搜</div>
+                </div>
+                <div class="pixel-box bg-[#0F0F1B] p-4">
+                    <div class="pixel-font text-xl md:text-2xl text-[#9BBC0F] mb-1">1996</div>
+                    <div class="text-[10px] text-gray-400">2.27 发售</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 游戏简介：关都起源 -->
+    <section id="intro" class="py-16 bg-[#0F0F1B] pixel-grid">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div>
+                    <span class="pixel-font text-[10px] text-[#EE1515]">INTRO · 游戏简介</span>
+                    <h2 class="pixel-font text-2xl md:text-3xl text-white mt-3 mb-5" style="text-shadow: 3px 3px 0 #1F4D8C;">关都 · 一切的起点</h2>
+                    <p class="text-sm leading-relaxed mb-4 text-gray-300">
+                        <strong class="text-[#FFCB05]">《宝可梦 红/绿/蓝》</strong>于 1996 年 2 月 27 日登陆 Game Boy，是宝可梦主系列第一世代的开山之作，由 GAME FREAK 开发、田尻智主创，开启了一个延续至今的全球 IP 奇迹。
+                    </p>
+                    <p class="text-sm leading-relaxed mb-4 text-gray-300">
+                        舞台<strong class="text-[#FFCB05]">关都地区</strong>以日本关东地方为原型。玩家扮演主角赤红（小智原型），从真新镇出发，在大木博士处领取第一只宝可梦，踏上集齐图鉴、挑战联盟的旅程。
+                    </p>
+                    <p class="text-sm leading-relaxed text-gray-300">
+                        1998 年推出的<strong class="text-[#FFCB05]">《宝可梦 黄》</strong>是强化版，皮卡丘作为伙伴跟随主角身后，剧情贴近动画，火箭队武藏、小次郎、喵喵登场。
+                    </p>
+                </div>
+                <div class="relative">
+                    <!-- Game Boy 屏幕外框 -->
+                    <div class="pixel-box bg-[#D8D8C0] p-5 crt-scanlines">
+                        <div class="bg-[#9BBC0F] p-6 border-4 border-[#306230]">
+                            <div class="text-[#0F2A0F] text-center">
+                                <div class="pixel-font text-xs mb-3">NOW PLAYING</div>
+                                <div class="text-5xl mb-3">🎮</div>
+                                <div class="pixel-font text-sm mb-2">POKÉMON</div>
+                                <div class="text-xs">RED / BLUE / YELLOW</div>
+                                <div class="mt-4 text-[10px]">©1996 GAME FREAK</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 御三家 -->
+    <section id="starters" class="py-16 bg-[#1a1a2e]">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="text-center mb-12">
+                <span class="pixel-font text-[10px] text-[#FFCB05]">STARTERS · 关都御三家</span>
+                <h2 class="pixel-font text-2xl md:text-3xl text-white mt-3" style="text-shadow: 3px 3px 0 #EE1515;">选择你的伙伴</h2>
+                <p class="text-xs text-gray-400 mt-3">从大木博士手中三选一</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- 草 妙蛙种子 -->
+                <div class="card-hover pixel-box bg-[#0F0F1B] overflow-hidden">
+                    <div class="aspect-square bg-[#9BBC0F] flex items-center justify-center border-b-4 border-[#0F0F1B]">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/1.png" alt="妙蛙种子" loading="lazy" class="w-28 h-28 md:w-32 md:h-32 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/1.png'">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-[#3FA63F] text-white px-2 py-1 pixel-font text-[10px] border-2 border-white">草</span>
+                            <h3 class="pixel-font text-base text-[#9BBC0F]">妙蛙种子</h3>
+                        </div>
+                        <p class="text-[10px] text-gray-400 mb-2">Bulbasaur · 种子宝可梦 · No.001</p>
+                        <p class="text-xs text-gray-300 leading-relaxed">背上的种子会随成长开花，进化为妙蛙草、妙蛙花，草毒双属性。</p>
+                    </div>
+                </div>
+                <!-- 火 小火龙 -->
+                <div class="card-hover pixel-box bg-[#0F0F1B] overflow-hidden">
+                    <div class="aspect-square bg-[#EE1515] flex items-center justify-center border-b-4 border-[#0F0F1B]">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/4.png" alt="小火龙" loading="lazy" class="w-28 h-28 md:w-32 md:h-32 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/4.png'">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-[#EE1515] text-white px-2 py-1 pixel-font text-[10px] border-2 border-white">火</span>
+                            <h3 class="pixel-font text-base text-[#FFCB05]">小火龙</h3>
+                        </div>
+                        <p class="text-[10px] text-gray-400 mb-2">Charmander · 蜥蜴宝可梦 · No.004</p>
+                        <p class="text-xs text-gray-300 leading-relaxed">尾巴火焰是生命象征，进化为火恐龙、喷火龙，最终可飞天。</p>
+                    </div>
+                </div>
+                <!-- 水 杰尼龟 -->
+                <div class="card-hover pixel-box bg-[#0F0F1B] overflow-hidden">
+                    <div class="aspect-square bg-[#1F4D8C] flex items-center justify-center border-b-4 border-[#0F0F1B]">
+                        <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/7.png" alt="杰尼龟" loading="lazy" class="w-28 h-28 md:w-32 md:h-32 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/7.png'">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-[#1F4D8C] text-white px-2 py-1 pixel-font text-[10px] border-2 border-white">水</span>
+                            <h3 class="pixel-font text-base text-[#67c3ff]">杰尼龟</h3>
+                        </div>
+                        <p class="text-[10px] text-gray-400 mb-2">Squirtle · 小龟宝可梦 · No.007</p>
+                        <p class="text-xs text-gray-300 leading-relaxed">龟壳坚固防御高，进化为卡咪龟、水箭龟，水炮威力惊人。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心特色：首作创新 -->
+    <section class="py-16 bg-[#0F0F1B] pixel-grid">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="text-center mb-12">
+                <span class="pixel-font text-[10px] text-[#EE1515]">FEATURES · 首作创新</span>
+                <h2 class="pixel-font text-2xl md:text-3xl text-white mt-3" style="text-shadow: 3px 3px 0 #FFCB05;">奠定一切的四大系统</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card-hover pixel-box bg-[#1a1a2e] p-6">
+                    <div class="text-4xl mb-4">📚</div>
+                    <h3 class="pixel-font text-xs text-[#9BBC0F] mb-2">宝可梦图鉴</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">收录 151 只初代宝可梦，捕捉收集完成图鉴的玩法根基。</p>
+                </div>
+                <div class="card-hover pixel-box bg-[#1a1a2e] p-6">
+                    <div class="text-4xl mb-4">🔗</div>
+                    <h3 class="pixel-font text-xs text-[#9BBC0F] mb-2">通信交换</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">连接两台 Game Boy 交换宝可梦，红蓝版本独占差异由此诞生。</p>
+                </div>
+                <div class="card-hover pixel-box bg-[#1a1a2e] p-6">
+                    <div class="text-4xl mb-4">⚔️</div>
+                    <h3 class="pixel-font text-xs text-[#9BBC0F] mb-2">回合对战</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">属性克制、特攻特防分立，奠定日后对战的战术基石。</p>
+                </div>
+                <div class="card-hover pixel-box bg-[#1a1a2e] p-6">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="pixel-font text-xs text-[#9BBC0F] mb-2">黄版跟随</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">皮卡丘跟随主角身后，性格鲜明，剧情贴合动画原作。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 经典反派：火箭队 -->
+    <section id="rocket" class="py-16 bg-[#1a1a2e] border-y-4 border-[#EE1515]">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="text-center mb-10">
+                <span class="pixel-font text-[10px] text-[#EE1515]">VILLAIN · 经典反派</span>
+                <h2 class="pixel-font text-2xl md:text-3xl text-white mt-3" style="text-shadow: 3px 3px 0 #EE1515;">火箭队 · 武藏 · 小次郎 · 喵喵</h2>
+                <p class="text-xs text-gray-400 mt-3">"既然你诚心诚意地发问了…" 关都地区最经典的反派组织</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card-hover pixel-box bg-[#0F0F1B] p-6 text-center">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/39.png" alt="皮皮" loading="lazy" class="w-24 h-24 md:w-28 md:h-28 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/39.png'">
+                    <h3 class="pixel-font text-sm text-[#FF1744] mb-2">武藏</h3>
+                    <p class="text-xs text-gray-300">自称美丽与青春，标志性红发，常与 Arbok 搭档。</p>
+                </div>
+                <div class="card-hover pixel-box bg-[#0F0F1B] p-6 text-center">
+                    <div class="text-5xl mb-3">🧑‍🦱</div>
+                    <h3 class="pixel-font text-sm text-[#67c3ff] mb-2">小次郎</h3>
+                    <p class="text-xs text-gray-300">富家少爷出身，离家出走加入火箭队，搭档 Weezing。</p>
+                </div>
+                <div class="card-hover pixel-box bg-[#0F0F1B] p-6 text-center">
+                    <img src="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/52.png" alt="喵喵" loading="lazy" class="w-24 h-24 md:w-28 md:h-28 object-contain drop-shadow" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/52.png'">
+                    <h3 class="pixel-font text-sm text-[#FFCB05] mb-2">喵喵</h3>
+                    <p class="text-xs text-gray-300">会说话的宝可梦，自学人类语言，三人组智囊担当。</p>
+                </div>
+            </div>
+            <div class="mt-8 pixel-box bg-[#0F0F1B] p-6 text-center border-[#FFCB05]">
+                <p class="pixel-font text-[10px] text-[#FFCB05] leading-relaxed">"为了防止世界被破坏，<br>为了守护世界的和平，<br>贯彻爱与真实的邪恶…"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 下载CTA -->
+    <section id="download" class="py-16 rgb-hero text-white relative overflow-hidden crt-scanlines">
+        <div class="absolute inset-0 pixel-grid opacity-40"></div>
+        <div class="scan-bar"></div>
+        <div class="container mx-auto px-4 max-w-5xl relative z-10 text-center">
+            <h2 class="pixel-font text-2xl md:text-3xl mb-4" style="text-shadow: 3px 3px 0 #EE1515;">READY TO START?</h2>
+            <p class="text-sm mb-8 text-gray-300">国服 / 国际服 双通道官方下载入口</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 bg-[#EE1515] text-white px-10 py-4 pixel-font text-sm btn-hover border-4 border-white">
+                    <i class="fas fa-flag"></i>
+                    <div class="text-left">
+                        <div class="text-[9px] opacity-90">国服官方</div>
+                        <div>立即下载</div>
+                    </div>
+                </a>
+                <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 bg-[#1F4D8C] text-white px-10 py-4 pixel-font text-sm btn-hover border-4 border-white">
+                    <i class="fas fa-globe"></i>
+                    <div class="text-left">
+                        <div class="text-[9px] opacity-90">国际服</div>
+                        <div>立即下载</div>
+                    </div>
+                </a>
+            </div>
+            <p class="pixel-font text-[10px] mt-6 text-[#9BBC0F]">SUPPORT ANDROID / IOS / NINTENDO SWITCH</p>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="bg-[#0F0F1B] text-white py-10 border-t-4 border-[#FFCB05]">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6">
+                <div class="flex items-center gap-2">
+                    <svg role="img" aria-label="宝可梦红蓝黄装饰图形" class="h-7 w-7" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                        <rect width="16" height="7" fill="#EE1515"/>
+                        <rect y="9" width="16" height="7" fill="#F0F0F0"/>
+                        <rect y="7" width="16" height="2" fill="#000"/>
+                        <rect x="6" y="6" width="4" height="4" fill="#000"/>
+                        <rect x="7" y="7" width="2" height="2" fill="#FFCB05"/>
+                    </svg>
+                    <span class="pixel-font text-xs text-[#FFCB05]">POKÉMON R/B/Y</span>
+                </div>
+                <a href="index.html" class="text-xs text-gray-400 hover:text-[#FFCB05] pixel-font">← 返回首页宝可梦大全</a>
+            </div>
+            <div class="border-t border-gray-700 pt-6 text-center text-[10px] text-gray-500 pixel-font">
+                <p>© 2026 www.aezscs.com · POKÉMON RED/BLUE/YELLOW IS A TRADEMARK OF NINTENDO / GAME FREAK</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 浮动下载按钮 -->
+    <div class="fixed bottom-4 right-4 z-40 flex flex-col gap-2">
+        <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="bg-[#EE1515] text-white w-14 h-14 flex items-center justify-center shadow-xl btn-hover border-4 border-white" title="国服下载" style="border-radius: 4px;">
+            <i class="fas fa-download text-xl"></i>
+        </a>
+        <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="bg-[#1F4D8C] text-white w-14 h-14 flex items-center justify-center shadow-xl btn-hover border-4 border-white" title="国际服下载" style="border-radius: 4px;">
+            <i class="fas fa-globe text-xl"></i>
+        </a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宝可梦Champions下载_2026跨平台对战RPG_Switch安卓iOS三端通玩-aezscs</title>
+<meta name="description" content="宝可梦Champions是2026年4月跨平台对战RPG，安卓iOS Switch三端通玩，宝可梦派遣对战多种竞技赛事模式。">
+<meta name="keywords" content="宝可梦Champions,Pokemon Champions下载,宝可梦2026新作,跨平台对战,宝可梦对战RPG,Switch手游通玩,宝可梦竞技,宝可梦派遣战斗">
+<meta name="author" content="aezscs宝可梦游戏大全">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="宝可梦Champions下载_2026跨平台对战RPG_Switch安卓iOS三端通玩-aezscs">
+<meta property="og:description" content="宝可梦Champions是2026年4月跨平台对战RPG，安卓iOS Switch三端通玩，宝可梦派遣对战多种竞技赛事模式。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://www.aezscs.com/pokemon-champions.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="宝可梦Champions下载_2026跨平台对战RPG_Switch安卓iOS三端通玩-aezscs">
+<meta name="twitter:description" content="宝可梦Champions是2026年4月跨平台对战RPG，安卓iOS Switch三端通玩，宝可梦派遣对战多种竞技赛事模式。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%230F1E3D' stroke='%2300D4FF' stroke-width='4'/><path d='M50 25 L58 45 L50 40 L42 45 Z M30 65 L40 50 L50 58 L60 50 L70 65' fill='none' stroke='%2300D4FF' stroke-width='3'/></svg>">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Champions主题：电竞深蓝HUD */
+:root {
+--esports-blue: #0F1E3D;
+--esports-deep: #060F24;
+--neon-blue: #00D4FF;
+--power-red: #FF1744;
+--champion-gold: #FFD700;
+}
+body {
+background: #060F24;
+font-family: 'Rajdhani', -apple-system, 'Noto Sans', sans-serif;
+color: #C9E4FF;
+}
+.hud-font { font-family: 'Teko', 'Rajdhani', sans-serif; letter-spacing: 0.02em; }
+/* 电竞赛场背景 */
+.arena-hero {
+background:
+radial-gradient(ellipse at 50% 100%, rgba(0,212,255,0.35) 0%, transparent 55%),
+radial-gradient(ellipse at 20% 80%, rgba(255,23,68,0.25) 0%, transparent 50%),
+radial-gradient(ellipse at 80% 80%, rgba(255,215,0,0.2) 0%, transparent 50%),
+linear-gradient(180deg, #060F24 0%, #0F1E3D 60%, #060F24 100%);
+}
+/* 六边形网格 */
+.hex-grid {
+background-image:
+linear-gradient(60deg, rgba(0,212,255,0.08) 1px, transparent 1px),
+linear-gradient(-60deg, rgba(0,212,255,0.08) 1px, transparent 1px),
+linear-gradient(0deg, rgba(0,212,255,0.05) 1px, transparent 1px);
+background-size: 28px 48px;
+}
+/* 切角面板 */
+.clip-panel {
+clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+background: linear-gradient(135deg, rgba(15,30,61,0.9), rgba(6,15,36,0.95));
+border: 1px solid rgba(0,212,255,0.35);
+}
+.clip-panel-red {
+clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+background: linear-gradient(135deg, rgba(255,23,68,0.15), rgba(15,30,61,0.9));
+border: 1px solid rgba(255,23,68,0.4);
+}
+.neon-line {
+background: linear-gradient(90deg, transparent, #00D4FF 50%, transparent);
+height: 2px;
+}
+.card-hover { transition: all 0.35s cubic-bezier(0.4,0,0.2,1); }
+.card-hover:hover {
+transform: translateY(-8px) scale(1.02);
+box-shadow: 0 25px 60px -15px rgba(0,212,255,0.5), 0 0 25px rgba(0,212,255,0.3);
+border-color: rgba(0,212,255,0.8);
+}
+.btn-hover { transition: all 0.25s ease; }
+.btn-hover:hover {
+transform: translateY(-3px) scale(1.05);
+box-shadow: 0 0 30px rgba(0,212,255,0.7), 0 12px 24px -6px rgba(255,23,68,0.5);
+}
+html { scroll-behavior: smooth; }
+@keyframes neon-pulse {
+0%, 100% { box-shadow: 0 0 20px rgba(0,212,255,0.4); }
+50% { box-shadow: 0 0 45px rgba(0,212,255,0.9); }
+}
+.neon-pulse { animation: neon-pulse 2.5s ease-in-out infinite; }
+@keyframes hud-scan {
+0% { transform: translateY(-100%); }
+100% { transform: translateY(400%); }
+}
+.hud-scan {
+position: absolute; left: 0; right: 0; height: 25%;
+background: linear-gradient(180deg, transparent, rgba(0,212,255,0.12), transparent);
+animation: hud-scan 4s linear infinite;
+pointer-events: none;
+}
+@keyframes data-flicker {
+0%, 95%, 100% { opacity: 1; }
+97% { opacity: 0.4; }
+}
+.data-flicker { animation: data-flicker 3s infinite; }
+@keyframes float-trophy {
+0%, 100% { transform: translateY(0) rotate(-5deg); }
+50% { transform: translateY(-12px) rotate(5deg); }
+}
+.float-trophy { animation: float-trophy 3s ease-in-out infinite; }
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.8s ease-out forwards; }
+a:focus-visible, button:focus-visible {
+outline: 3px solid var(--neon-blue);
+outline-offset: 2px;
+}
+.stat-bar {
+height: 6px;
+background: rgba(255,255,255,0.1);
+border-radius: 3px;
+overflow: hidden;
+}
+.stat-fill { height: 100%; border-radius: 3px; }
+</style>
+<link rel="canonical" href="https://www.aezscs.com/pokemon-champions.html">
+</head>
+<body class="antialiased">
+
+<!-- 顶部导航 -->
+<nav class="sticky top-0 z-50 bg-[#060F24]/95 backdrop-blur-lg shadow-md border-b-2 border-[#00D4FF]/40">
+<div class="container mx-auto px-4 py-3 flex justify-between items-center max-w-7xl">
+<a href="index.html" class="flex items-center gap-2">
+<div class="w-9 h-9 flex items-center justify-center neon-pulse" style="background: linear-gradient(135deg, #00D4FF, #0F1E3D); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);">
+<i class="fas fa-trophy text-white text-sm"></i>
+</div>
+<span class="hud-font text-xl font-bold text-[#00D4FF]" style="text-shadow: 0 0 10px rgba(0,212,255,0.6);">CHAMPIONS</span>
+</a>
+<ul class="hidden md:flex items-center gap-6 text-sm font-semibold hud-font">
+<li><a href="index.html" class="text-[#7AA9CC] hover:text-[#00D4FF]">首页</a></li>
+<li><a href="#intro" class="text-[#7AA9CC] hover:text-[#00D4FF]">简介</a></li>
+<li><a href="#features" class="text-[#7AA9CC] hover:text-[#00D4FF]">核心特色</a></li>
+<li><a href="#roster" class="text-[#7AA9CC] hover:text-[#00D4FF]">对战阵容</a></li>
+<li><a href="#download" class="text-[#7AA9CC] hover:text-[#00D4FF]">下载</a></li>
+</ul>
+<a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="bg-gradient-to-r from-[#00D4FF] to-[#0F1E3D] text-white px-5 py-2 hud-font font-bold text-base btn-hover flex items-center gap-2" style="clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);">
+<i class="fas fa-download"></i> 国服下载
+</a>
+</div>
+</nav>
+
+<!-- Hero: 电竞赛场 -->
+<header class="relative arena-hero overflow-hidden min-h-[680px] flex items-center">
+<div class="absolute inset-0 hex-grid opacity-50"></div>
+<div class="hud-scan"></div>
+
+<!-- 对战双方剪影 -->
+<div class="absolute bottom-0 left-0 w-1/2 opacity-30 hidden md:block">
+<svg role="img" aria-label="宝可梦Champions下载装饰图形" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax meet" class="w-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M120,240 L120,150 Q120,120 100,100 Q80,80 90,60 Q100,40 120,50 L140,70 Q160,80 160,110 L160,150 Q160,180 180,200 L200,240 Z" fill="#00D4FF"/>
+</svg>
+</div>
+<div class="absolute bottom-0 right-0 w-1/2 opacity-30 hidden md:block">
+<svg role="img" aria-label="宝可梦Champions下载装饰图形" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax meet" class="w-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M280,240 L280,150 Q280,120 300,100 Q320,80 310,60 Q300,40 280,50 L260,70 Q240,80 240,110 L240,150 Q240,180 220,200 L200,240 Z" fill="#FF1744"/>
+</svg>
+</div>
+
+<!-- 奖杯装饰 -->
+<div class="absolute top-16 right-16 text-7xl float-trophy opacity-80 hidden md:block" style="filter: drop-shadow(0 0 20px rgba(255,215,0,0.6));">🏆</div>
+
+<!-- 霓虹光线 -->
+<div class="absolute top-1/3 left-0 w-full h-px" style="background: linear-gradient(90deg, transparent, #00D4FF, transparent); box-shadow: 0 0 10px #00D4FF;"></div>
+<div class="absolute top-2/3 left-0 w-full h-px" style="background: linear-gradient(90deg, transparent, #FF1744, transparent); box-shadow: 0 0 10px #FF1744;"></div>
+
+<div class="container mx-auto px-4 max-w-7xl relative z-10 py-16 md:py-24">
+<div class="max-w-3xl fade-up">
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="clip-panel px-4 py-1.5 hud-font text-sm font-bold text-[#00D4FF]">2026.04 发售</span>
+<span class="clip-panel-red px-4 py-1.5 hud-font text-sm font-bold text-[#FF1744]">跨平台对战 RPG</span>
+<span class="clip-panel px-4 py-1.5 hud-font text-sm font-bold text-[#FFD700]">ANDROID / IOS / SWITCH</span>
+</div>
+<h1 class="hud-font text-6xl md:text-8xl font-bold mb-3 leading-none" style="background: linear-gradient(180deg, #fff 0%, #00D4FF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 40px rgba(0,212,255,0.4);">
+宝可梦 CHAMPIONS
+</h1>
+<p class="hud-font text-xl md:text-2xl font-semibold mb-5 text-[#FFD700]">Pokémon Champions · 登场即开战</p>
+<p class="text-base md:text-lg mb-8 leading-relaxed text-[#9FC4E4] max-w-2xl">
+跨平台对战 RPG 新作。Android、iOS、Nintendo Switch 三平台互通，随时随地与全球训练家切磋。派遣宝可梦出战，组建你的冠军阵容，登顶对战竞技之巅。
+</p>
+<div class="flex flex-col sm:flex-row gap-3">
+<a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#00D4FF] to-[#0099CC] text-[#060F24] px-8 py-4 hud-font font-bold text-xl btn-hover neon-pulse" style="clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);">
+<i class="fas fa-flag"></i> 国服下载入口
+</a>
+<a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-transparent border-2 border-[#FF1744] text-[#FF1744] px-8 py-4 hud-font font-bold text-xl btn-hover" style="clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);">
+<i class="fas fa-globe"></i> 国际服下载
+</a>
+</div>
+<p class="hud-font text-sm mt-6 text-[#00D4FF] data-flicker">▶ SYSTEM ONLINE · READY TO BATTLE</p>
+</div>
+</div>
+</header>
+
+<!-- 数据HUD带 -->
+<section class="py-8 bg-[#060F24] border-y-2 border-[#00D4FF]/30">
+<div class="container mx-auto px-4 max-w-7xl">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="clip-panel p-5 text-center">
+<div class="hud-font text-3xl md:text-4xl font-bold text-[#00D4FF] mb-1" style="text-shadow:0 0 15px rgba(0,212,255,0.6);">3 平台</div>
+<div class="text-xs text-[#7AA9CC] hud-font">ANDROID / IOS / SWITCH</div>
+</div>
+<div class="clip-panel-red p-5 text-center">
+<div class="hud-font text-3xl md:text-4xl font-bold text-[#FF1744] mb-1">5000-1万</div>
+<div class="text-xs text-[#7AA9CC] hud-font">百度月搜</div>
+</div>
+<div class="clip-panel p-5 text-center">
+<div class="hud-font text-3xl md:text-4xl font-bold text-[#FFD700] mb-1">8-12万</div>
+<div class="text-xs text-[#7AA9CC] hud-font">Google月搜</div>
+</div>
+<div class="clip-panel p-5 text-center">
+<div class="hud-font text-3xl md:text-4xl font-bold text-[#00D4FF] mb-1">2026</div>
+<div class="text-xs text-[#7AA9CC] hud-font">04 新作</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 游戏简介 -->
+<section id="intro" class="py-16 bg-[#060F24] hex-grid">
+<div class="container mx-auto px-4 max-w-6xl">
+<div class="grid md:grid-cols-2 gap-10 items-center">
+<div>
+<span class="hud-font text-sm font-bold tracking-widest text-[#00D4FF]">▎INTRO · 游戏简介</span>
+<h2 class="hud-font text-4xl md:text-5xl font-bold text-white mt-2 mb-5">跨平台 · 即开即战</h2>
+<p class="text-[#9FC4E4] leading-relaxed mb-4 text-sm md:text-base">
+<strong class="text-[#00D4FF]">《宝可梦 Champions》</strong>是 2026 年 4 月发售的跨平台对战 RPG 新作，支持 Android、iOS、Nintendo Switch 三平台互通对战。
+</p>
+<p class="text-[#9FC4E4] leading-relaxed mb-4 text-sm md:text-base">
+本作聚焦<strong class="text-[#FF1744]">对战竞技</strong>核心，玩家可派遣自己培育的宝可梦出战，与全球训练家实时切磋。多样化的对战模式覆盖单人挑战、排位竞技、组队对战等。
+</p>
+<p class="text-[#9FC4E4] leading-relaxed text-sm md:text-base">
+打破设备壁垒，无论手机还是主机，登录即入战场。组建冠军阵容，登顶全球排行，成为真正的宝可梦冠军。
+</p>
+</div>
+<div class="relative">
+<!-- 对战屏幕HUD -->
+<div class="clip-panel p-6 relative overflow-hidden neon-pulse">
+<div class="hud-scan"></div>
+<div class="flex justify-between items-center mb-4">
+<span class="hud-font text-sm font-bold text-[#00D4FF]">▶ BATTLE SCREEN</span>
+<span class="hud-font text-xs text-[#FFD700] data-flicker">● LIVE</span>
+</div>
+<div class="flex items-center justify-between gap-4">
+<div class="text-center">
+<div class="text-5xl mb-2">⚔️</div>
+<div class="hud-font text-sm font-bold text-[#00D4FF]">PLAYER 1</div>
+</div>
+<div class="hud-font text-3xl font-bold text-[#FF1744]">VS</div>
+<div class="text-center">
+<div class="text-5xl mb-2">🛡️</div>
+<div class="hud-font text-sm font-bold text-[#FF1744]">PLAYER 2</div>
+</div>
+</div>
+<div class="neon-line my-4"></div>
+<div class="hud-font text-xs text-[#7AA9CC] text-center">CROSS-PLATFORM · REAL-TIME · GLOBAL</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 核心特色 -->
+<section id="features" class="py-16 bg-[#0F1E3D]">
+<div class="container mx-auto px-4 max-w-7xl">
+<div class="text-center mb-12">
+<span class="hud-font text-sm font-bold tracking-widest text-[#FFD700]">▎FEATURES · 核心特色</span>
+<h2 class="hud-font text-4xl md:text-5xl font-bold text-white mt-2">四大对战机制</h2>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="card-hover clip-panel p-6">
+<div class="text-4xl mb-4">📱</div>
+<h3 class="hud-font text-xl font-bold text-[#00D4FF] mb-2">跨平台互通</h3>
+<p class="text-sm text-[#9FC4E4]">Android / iOS / Switch 三平台数据互通，随时随地登录开战。</p>
+</div>
+<div class="card-hover clip-panel-red p-6">
+<div class="text-4xl mb-4">⚔️</div>
+<h3 class="hud-font text-xl font-bold text-[#FF1744] mb-2">对战竞技</h3>
+<p class="text-sm text-[#9FC4E4]">实时对战全球训练家，排位赛、锦标赛多种竞技模式。</p>
+</div>
+<div class="card-hover clip-panel p-6">
+<div class="text-4xl mb-4">🎯</div>
+<h3 class="hud-font text-xl font-bold text-[#FFD700] mb-2">宝可梦派遣</h3>
+<p class="text-sm text-[#9FC4E4]">派遣培育的宝可梦出战，策略搭配阵容，发挥属性克制。</p>
+</div>
+<div class="card-hover clip-panel p-6">
+<div class="text-4xl mb-4">🏆</div>
+<h3 class="hud-font text-xl font-bold text-[#00D4FF] mb-2">多样模式</h3>
+<p class="text-sm text-[#9FC4E4]">单人挑战、组队协作、限时活动，对战模式丰富不重样。</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 对战宝可梦展示 + 雷达图 -->
+<section id="roster" class="py-16 bg-[#060F24] hex-grid">
+<div class="container mx-auto px-4 max-w-7xl">
+<div class="text-center mb-12">
+<span class="hud-font text-sm font-bold tracking-widest text-[#00D4FF]">▎ROSTER · 对战阵容</span>
+<h2 class="hud-font text-4xl md:text-5xl font-bold text-white mt-2">战力数据面板</h2>
+<p class="text-[#7AA9CC] mt-2 text-sm hud-font">CHOOSE YOUR CHAMPION</p>
+</div>
+<div class="grid md:grid-cols-3 gap-6">
+<!-- 宝可梦1 + 雷达图 -->
+<div class="card-hover clip-panel p-6">
+<div class="flex items-center gap-4 mb-4">
+<div class="text-5xl">⚡</div>
+<div>
+<h3 class="hud-font text-xl font-bold text-[#FFD700]">皮卡丘</h3>
+<p class="text-xs text-[#7AA9CC] hud-font">ELECTRIC · 速攻型</p>
+</div>
+</div>
+<!-- 雷达图 -->
+<div class="flex justify-center mb-4">
+<svg role="img" aria-label="宝可梦Champions下载装饰图形" width="140" height="140" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<polygon points="50,10 86,32 73,78 27,78 14,32" fill="none" stroke="rgba(0,212,255,0.3)" stroke-width="1"/>
+<polygon points="50,25 70,38 63,68 37,68 30,38" fill="none" stroke="rgba(0,212,255,0.2)" stroke-width="1"/>
+<polygon points="50,10 86,32 73,78 27,78 14,32" fill="rgba(255,215,0,0.25)" stroke="#FFD700" stroke-width="1.5"/>
+<polygon points="50,20 78,35 68,70 32,70 22,35" fill="rgba(255,215,0,0.4)" stroke="#FFD700" stroke-width="1.5"/>
+</svg>
+</div>
+<div class="space-y-2 text-xs hud-font">
+<div class="flex justify-between items-center"><span class="text-[#7AA9CC]">攻击</span><div class="stat-bar w-20"><div class="stat-fill bg-[#FF1744]" style="width:75%"></div></div></div>
+<div class="flex justify-between items-center"><span class="text-[#7AA9CC]">速度</span><div class="stat-bar w-20"><div class="stat-fill bg-[#00D4FF]" style="width:95%"></div></div></div>
+<div class="flex justify-between items-center"><span class="text-[#7AA9CC]">防御</span><div class="stat-bar w-20"><div class="stat-fill bg-[#FFD700]" style="width:50%"></div></div></div>
+</div>
+</div>
+<!-- 宝可梦2 -->
+<div class="card-hover clip-panel p-6">
+<div class="flex items-center gap-4 mb-4">
+<div class="text-5xl">🔥</div>
+<div>
+<h3 class="hud-font text-xl font-bold text-[#FF1744]">喷火龙</h3>
+<p class="text-xs text-[#7AA9CC] hud-font">FIRE · 火力型</p>
+</div>
+</div>
+<div class="flex justify-center mb-4">
+<svg role="img" aria-label="宝可梦Champions下载装饰图形" width="140" height="140" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<polygon points="50,10 86,32 73,78 27,78 14,32" fill="none" stroke="rgba(0,212,255,0.3)" stroke-width="1"/>
+<polygon points="50,25 70,38 63,68 37,68 30,38" fill="none" stroke="rgba(0,212,255,0.2)" stroke-width="1"/>
+<polygon points="50,10 86,32 73,78 27,78 14,32" fill="rgba(255,23,68,0.25)" stroke="#FF1744" stroke-width="1.5"/>
+<polygon points="50,15 80,33 70,72 30,72 20,33" fill="rgba(255,23,68,0.4)" stroke="#FF1744" stroke-width="1.5"/>
+</svg>
+</div>
+<div class="space-y-2 text-xs hud-font">
+<div class="flex justify-between items-center"><span class="text-[#7AA9CC]">攻击</span><div class="stat-bar w-20"><div class="stat-fill bg-[#FF1744]" style="width:90%"></div></div></div>
+<div class="flex justify-between items-center"><span class="text-[#7AA9CC]">速度</span><div class="stat-bar w-20"><div class="stat-fill bg-[#00D4FF]" style="width:70%"></div></div></div>
+<div class="flex justify-between items-center"><span class="text-[#7AA9CC]">防御</span><div class="stat-bar w-20"><div class="stat-fill bg-[#FFD700]" style="width:65%"></div></div></div>
+</div>
+</div>
+<!-- 宝可梦3 -->
+<div class="card-hover clip-panel p-6">
+<div class="flex items-center gap-4 mb-4">
+<div class="text-5xl">💧</div>
+<div>
+<h3 class="hud-font text-xl font-bold text-[#00D4FF]">水箭龟</h3>
+<p class="text-xs text-[#7AA9CC] hud-font">WATER · 防御型</p>
+</div>
+</div>
+<div class="flex justify-center mb-4">
+<svg role="img" aria-label="宝可梦Champions下载装饰图形" width="140" height="140" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<polygon points="50,10 86,32 73,78 27,78 14,32" fill="none" stroke="rgba(0,212,255,0.3)" stroke-width="1"/>
+<polygon points="50,25 70,38 63,68 37,68 30,38" fill="none" stroke="rgba(0,212,255,0.2)" stroke-width="1"/>
+<polygon points="50,10 86,32 73,78 27,78 14,32" fill="rgba(0,212,255,0.25)" stroke="#00D4FF" stroke-width="1.5"/>
+<polygon points="50,22 76,35 66,72 34,72 24,35" fill="rgba(0,212,255,0.4)" stroke="#00D4FF" stroke-width="1.5"/>
+</svg>
+</div>
+<div class="space-y-2 text-xs hud-font">
+<div class="flex justify-between items-center"><span class="text-[#7AA9CC]">攻击</span><div class="stat-bar w-20"><div class="stat-fill bg-[#FF1744]" style="width:65%"></div></div></div>
+<div class="flex justify-between items-center"><span class="text-[#7AA9CC]">速度</span><div class="stat-bar w-20"><div class="stat-fill bg-[#00D4FF]" style="width:55%"></div></div></div>
+<div class="flex justify-between items-center"><span class="text-[#7AA9CC]">防御</span><div class="stat-bar w-20"><div class="stat-fill bg-[#FFD700]" style="width:95%"></div></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 下载CTA -->
+<section id="download" class="py-16 arena-hero relative overflow-hidden">
+<div class="absolute inset-0 hex-grid opacity-40"></div>
+<div class="hud-scan"></div>
+<div class="container mx-auto px-4 max-w-5xl relative z-10 text-center">
+<div class="text-6xl mb-4 float-trophy inline-block" style="filter: drop-shadow(0 0 25px rgba(255,215,0,0.7));">🏆</div>
+<h2 class="hud-font text-4xl md:text-5xl font-bold mb-4" style="background: linear-gradient(180deg, #fff, #FFD700); -webkit-background-clip: text; background-clip: text; color: transparent;">登顶冠军之巅</h2>
+<p class="text-base mb-8 text-[#9FC4E4] hud-font">国服 / 国际服 双通道官方下载入口</p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#00D4FF] to-[#0099CC] text-[#060F24] px-10 py-4 hud-font font-bold text-xl btn-hover neon-pulse" style="clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);">
+<i class="fas fa-flag"></i>
+<div class="text-left">
+<div class="text-xs opacity-90 font-bold hud-font">国服官方</div>
+<div>立即下载</div>
+</div>
+</a>
+<a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 bg-transparent border-2 border-[#FF1744] text-[#FF1744] px-10 py-4 hud-font font-bold text-xl btn-hover" style="clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);">
+<i class="fas fa-globe"></i>
+<div class="text-left">
+<div class="text-xs opacity-90 font-bold hud-font">国际服</div>
+<div>立即下载</div>
+</div>
+</a>
+</div>
+<p class="text-xs mt-6 text-[#00D4FF] hud-font data-flicker">▶ ANDROID / IOS / NINTENDO SWITCH · 三平台互通</p>
+</div>
+</section>
+
+<!-- 底部 -->
+<footer class="bg-[#060F24] text-white py-10 border-t-2 border-[#00D4FF]/30">
+<div class="container mx-auto px-4 max-w-7xl">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 flex items-center justify-center" style="background: linear-gradient(135deg, #00D4FF, #0F1E3D); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);">
+<i class="fas fa-trophy text-white text-xs"></i>
+</div>
+<span class="hud-font text-xl font-bold text-[#00D4FF]" style="text-shadow: 0 0 10px rgba(0,212,255,0.6);">CHAMPIONS</span>
+</div>
+<a href="index.html" class="text-sm text-[#7AA9CC] hover:text-[#00D4FF] hud-font">← 返回首页宝可梦大全</a>
+</div>
+<div class="border-t border-[#00D4FF]/20 pt-6 text-center text-xs text-[#7AA9CC] hud-font">
+<p>© 2026 www.aezscs.com · Pokémon Champions 是 Nintendo / Game Freak / The Pokémon Company 的注册商标</p>
+</div>
+</div>
+</footer>
+
+<!-- 浮动下载按钮 -->
+<div class="fixed bottom-4 right-4 z-40 flex flex-col gap-2">
+<a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="bg-gradient-to-r from-[#00D4FF] to-[#0099CC] text-[#060F24] w-14 h-14 flex items-center justify-center shadow-xl btn-hover neon-pulse" title="国服下载" style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);">
+<i class="fas fa-download text-xl"></i>
+</a>
+<a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="bg-[#0F1E3D] text-[#FF1744] w-14 h-14 flex items-center justify-center shadow-xl btn-hover border-2 border-[#FF1744]" title="国际服下载" style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);">
+<i class="fas fa-globe text-xl"></i>
+</a>
+</div>
+</body>
+</html>

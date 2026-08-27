@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大侦探皮卡丘Returns下载_Switch解谜冒险会说话的皮卡丘莱姆市_2023重制版-aezscs</title>
+    <meta name="description" content="大侦探皮卡丘Returns是2023年Switch解谜冒险重制版，会说话的皮卡丘搭档提姆，莱姆市破解宝可梦犯罪阴谋寻父。">
+    <meta name="keywords" content="大侦探皮卡丘,Detective Pikachu下载,皮卡丘侦探,解谜游戏,Switch解谜,莱姆市,提姆古德曼,哈利古德曼,会说话的皮卡丘">
+    <meta name="author" content="aezscs宝可梦游戏大全">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="大侦探皮卡丘Returns下载_Switch解谜冒险会说话的皮卡丘莱姆市_2023重制版-aezscs">
+    <meta property="og:description" content="大侦探皮卡丘Returns是2023年Switch解谜冒险重制版，会说话的皮卡丘搭档提姆，莱姆市破解宝可梦犯罪阴谋寻父。">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:url" content="https://www.aezscs.com/detective-pikachu.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="大侦探皮卡丘Returns下载_Switch解谜冒险会说话的皮卡丘莱姆市_2023重制版-aezscs">
+    <meta name="twitter:description" content="大侦探皮卡丘Returns是2023年Switch解谜冒险重制版，会说话的皮卡丘搭档提姆，莱姆市破解宝可梦犯罪阴谋寻父。">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%238B5A2B'/><circle cx='50' cy='50' r='30' fill='%23FFCB05'/><circle cx='40' cy='45' r='3' fill='%23000'/><circle cx='60' cy='45' r='3' fill='%23000'/><path d='M40 60 Q50 70 60 60' stroke='%23000' stroke-width='3' fill='none'/></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* 侦探主题：棕黄悬疑报纸风 */
+        :root {
+            --detective-brown: #8B5A2B;
+            --detective-dark: #5D3A1A;
+            --pika-yellow: #FFCB05;
+            --puzzle-purple: #6B21A8;
+            --evidence-white: #F5F5F5;
+            --newsprint: #F4ECD8;
+            --ink: #2D2418;
+        }
+        body { background: #F4ECD8; font-family: 'Georgia', 'Noto Serif', serif; }
+        .detective-hero {
+            background:
+                radial-gradient(circle at 30% 20%, rgba(255, 203, 5, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(107, 33, 168, 0.25) 0%, transparent 50%),
+                linear-gradient(135deg, #5D3A1A 0%, #8B5A2B 50%, #2D2418 100%);
+        }
+        /* 报纸纹理 */
+        .newsprint-bg {
+            background-color: #F4ECD8;
+            background-image:
+                radial-gradient(circle at 1px 1px, rgba(45, 36, 24, 0.06) 1px, transparent 0),
+                linear-gradient(90deg, rgba(139, 90, 43, 0.04) 1px, transparent 1px);
+            background-size: 20px 20px, 40px 40px;
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 60px -15px rgba(139, 90, 43, 0.5);
+        }
+        .btn-hover { transition: all 0.3s ease; }
+        .btn-hover:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 12px 24px -6px rgba(255, 203, 5, 0.5);
+        }
+        html { scroll-behavior: smooth; }
+        /* 放大镜扫描 */
+        @keyframes magnify-scan {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(20px, -10px); }
+            50% { transform: translate(0, 10px); }
+            75% { transform: translate(-20px, -10px); }
+        }
+        .magnify-scan { animation: magnify-scan 6s ease-in-out infinite; }
+        @keyframes flicker-clue {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        .flicker-clue { animation: flicker-clue 2.5s ease-in-out infinite; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up { animation: fadeUp 0.8s ease-out forwards; }
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid var(--pika-yellow);
+            outline-offset: 2px;
+        }
+        /* 案件卷宗边框 */
+        .case-file {
+            border: 2px solid var(--detective-brown);
+            border-left: 8px solid var(--detective-brown);
+            background: #FBF8F0;
+            position: relative;
+        }
+        .case-file::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 203, 5, 0.15);
+            border-radius: 50%;
+            border: 2px dashed var(--detective-brown);
+        }
+        .stamp {
+            display: inline-block;
+            border: 3px double var(--puzzle-purple);
+            color: var(--puzzle-purple);
+            padding: 4px 12px;
+            font-weight: bold;
+            font-size: 11px;
+            letter-spacing: 2px;
+            transform: rotate(-3deg);
+            font-family: 'Georgia', serif;
+        }
+        .newspaper-columns {
+            column-count: 2;
+            column-gap: 2rem;
+            column-rule: 1px solid rgba(139, 90, 43, 0.3);
+        }
+        @media (max-width: 768px) {
+            .newspaper-columns { column-count: 1; }
+        }
+        .question-mark-bg {
+            font-family: 'Georgia', serif;
+            color: rgba(139, 90, 43, 0.1);
+        }
+    </style>
+<link rel="canonical" href="https://www.aezscs.com/detective-pikachu.html">
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- 顶部导航 -->
+    <nav class="sticky top-0 z-50 bg-stone-100/95 backdrop-blur-lg shadow-md border-b-4 border-yellow-500">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center max-w-7xl">
+            <a href="index.html" class="flex items-center gap-2">
+                <i class="fas fa-magnifying-glass text-2xl text-amber-800"></i>
+                <span class="text-lg font-extrabold text-amber-900" style="font-family: Georgia, serif;">大侦探皮卡丘</span>
+            </a>
+            <ul class="hidden md:flex items-center gap-6 text-sm font-semibold">
+                <li><a href="index.html" class="text-amber-800 hover:text-amber-950">首页</a></li>
+                <li><a href="#intro" class="text-amber-800 hover:text-amber-950">案件简介</a></li>
+                <li><a href="#features" class="text-amber-800 hover:text-amber-950">调查方法</a></li>
+                <li><a href="#characters" class="text-amber-800 hover:text-amber-950">登场人物</a></li>
+                <li><a href="#download" class="text-amber-800 hover:text-amber-950">下载</a></li>
+            </ul>
+            <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="bg-amber-800 text-yellow-50 px-5 py-2 rounded-full font-bold text-sm btn-hover flex items-center gap-2">
+                <i class="fas fa-download"></i> 国服下载
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero: 侦探悬疑棕黄风 -->
+    <header class="relative detective-hero text-yellow-50 overflow-hidden">
+        <!-- 报纸纹理 -->
+        <div class="absolute inset-0 newsprint-bg opacity-10"></div>
+
+        <!-- 装饰：放大镜扫描 -->
+        <div class="absolute top-1/4 right-1/4 text-7xl opacity-30 magnify-scan">🔍</div>
+        <!-- 装饰：问号背景 -->
+        <div class="absolute top-10 left-10 text-9xl question-mark-bg hidden md:block">?</div>
+        <div class="absolute bottom-20 right-1/3 text-7xl question-mark-bg hidden md:block">?</div>
+        <!-- 烟斗装饰 -->
+        <div class="absolute bottom-32 left-1/4 text-4xl opacity-40">🚬</div>
+        <!-- 案件卷宗 -->
+        <div class="absolute top-1/3 left-12 text-3xl opacity-30 hidden lg:block">📁</div>
+
+        <div class="container mx-auto px-4 max-w-7xl relative z-10 py-16 md:py-24">
+            <div class="max-w-3xl fade-up">
+                <div class="flex flex-wrap gap-2 mb-5">
+                    <span class="bg-yellow-400 text-amber-900 px-4 py-1.5 rounded text-xs font-bold tracking-wider">CASE FILE · 案件记录</span>
+                    <span class="bg-purple-700 text-yellow-50 px-4 py-1.5 rounded text-xs font-bold tracking-wider">冒险解谜</span>
+                    <span class="bg-amber-700 text-yellow-50 px-4 py-1.5 rounded text-xs font-bold tracking-wider">2023.10.06 发售</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-3 leading-tight" style="font-family: Georgia, serif;">
+                    大侦探<span class="text-yellow-400">皮卡丘</span>
+                </h1>
+                <p class="text-xl md:text-2xl font-bold mb-4 text-yellow-300" style="font-family: Georgia, serif;">Detective Pikachu Returns · 莱姆市探案录</p>
+                <p class="text-base md:text-lg mb-8 text-stone-200 leading-relaxed max-w-2xl">
+                    会说话的皮卡丘侦探，配上爱喝咖啡的怪癖。大学生提姆·古德曼重返莱姆市，与皮卡丘再度联手，揭开宝可梦犯罪阴谋。续作解谜更深、谜题更精，揭开哈利失踪案的最终真相。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-yellow-400 text-amber-900 px-8 py-4 rounded-full font-extrabold text-lg btn-hover shadow-2xl">
+                        <i class="fas fa-flag"></i> 国服下载入口
+                    </a>
+                    <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-stone-900 border-2 border-yellow-400 text-yellow-50 px-8 py-4 rounded-full font-extrabold text-lg btn-hover shadow-2xl">
+                        <i class="fas fa-globe"></i> 国际服下载
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 撕纸分割 -->
+        <svg role="img" aria-label="大侦探皮卡丘Returns下载装饰图形" class="block w-full" viewBox="0 0 1440 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0,25 L60,30 L120,15 L180,35 L240,10 L300,30 L360,20 L420,35 L480,15 L540,30 L600,25 L660,35 L720,10 L780,30 L840,20 L900,35 L960,15 L1020,30 L1080,25 L1140,35 L1200,10 L1260,30 L1320,20 L1380,35 L1440,20 L1440,50 L0,50 Z" fill="#F4ECD8"/>
+        </svg>
+    </header>
+
+    <!-- 数据统计带 -->
+    <section class="py-10 bg-amber-100 border-y-4 border-amber-700">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-amber-800">2023</div>
+                    <div class="text-xs text-amber-900 mt-1">10.06 Switch 发售</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-purple-700">3-5 万</div>
+                    <div class="text-xs text-amber-900 mt-1">Google 月搜</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-yellow-700">2016</div>
+                    <div class="text-xs text-amber-900 mt-1">3DS 原作年份</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-amber-800">CASE 02</div>
+                    <div class="text-xs text-amber-900 mt-1">续作篇章</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 案件简介 -->
+    <section id="intro" class="py-16 bg-stone-100 newsprint-bg">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                <div>
+                    <span class="stamp">FILE NO. 01</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-amber-950 mt-3 mb-5" style="font-family: Georgia, serif;">莱姆市 · 失踪案</h2>
+                    <p class="text-slate-700 leading-relaxed mb-4">
+                        <strong>《大侦探皮卡丘 Returns》</strong>（Detective Pikachu Returns）由 Creatures Inc. 开发，2023 年 10 月 6 日登陆 Nintendo Switch，是 2016 年 3DS《大侦探皮卡丘》的正式续作。
+                    </p>
+                    <p class="text-slate-700 leading-relaxed mb-4">
+                        故事发生在人宝共处的城市<strong>莱姆市（Ryme City）</strong>。主角<strong>提姆·古德曼</strong>（Tim Goodman）为寻找失踪的父亲哈利——一位顶尖宝可梦侦探——而来到此城，意外邂逅了会说话、爱喝咖啡、自称"名侦探"的皮卡丘。
+                    </p>
+                    <p class="text-slate-700 leading-relaxed">
+                        续作中，提姆与皮卡丘继续追查哈利的下落，同时调查莱姆市接连发生的"宝可梦暴走"怪事件——背后似乎牵涉到神秘的<strong class="text-purple-700">紫色宝石"暗物质"</strong>，以及数十名失踪的宝可梦研究员。揭开真相的关键，藏在那位失踪的父亲身上。
+                    </p>
+                </div>
+                <div class="case-file p-6 rounded">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-extrabold text-amber-900" style="font-family: Georgia, serif;">案 件 摘 要</h3>
+                        <span class="stamp">CLASSIFIED</span>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex gap-3"><span class="text-amber-700 font-bold">▸</span> <span><strong>失踪者：</strong>哈利·古德曼，顶尖宝可梦侦探</span></li>
+                        <li class="flex gap-3"><span class="text-amber-700 font-bold">▸</span> <span><strong>调查者：</strong>提姆·古德曼（之子）+ 皮卡丘侦探</span></li>
+                        <li class="flex gap-3"><span class="text-amber-700 font-bold">▸</span> <span><strong>案发地：</strong>莱姆市（人宝共处都市）</span></li>
+                        <li class="flex gap-3"><span class="text-amber-700 font-bold">▸</span> <span><strong>事件链：</strong>多起宝可梦异常暴走事件</span></li>
+                        <li class="flex gap-3"><span class="text-amber-700 font-bold">▸</span> <span><strong>关键物：</strong>暗物质紫宝石</span></li>
+                        <li class="flex gap-3"><span class="text-amber-700 font-bold">▸</span> <span><strong>嫌疑人：</strong>某科研机构高层</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 调查方法（核心玩法） -->
+    <section id="features" class="py-16 bg-white">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="text-center mb-12">
+                <span class="text-amber-700 font-bold text-sm tracking-widest" style="font-family: Georgia, serif;">METHODS · 调查方法</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-amber-950 mt-1" style="font-family: Georgia, serif;">侦探四大手段</h2>
+                <p class="text-slate-500 mt-2">观察 · 推理 · 对质 · 真相</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card-hover bg-gradient-to-br from-amber-50 to-yellow-100 rounded-2xl p-6 border-2 border-amber-300">
+                    <div class="text-4xl mb-4">🔍</div>
+                    <h3 class="text-lg font-extrabold text-amber-900 mb-2">现 场 调 查</h3>
+                    <p class="text-sm text-slate-600">在 3D 场景中走访街区、研究室、案发现场，放大镜聚焦关键证据。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-yellow-50 to-amber-100 rounded-2xl p-6 border-2 border-yellow-300">
+                    <div class="text-4xl mb-4">🧠</div>
+                    <h3 class="text-lg font-extrabold text-amber-900 mb-2">推 理 矩 阵</h3>
+                    <p class="text-sm text-slate-600">将收集的证词/物证两两配对，触发新线索。皮卡丘会给出关键提示。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-purple-50 to-amber-50 rounded-2xl p-6 border-2 border-purple-300">
+                    <div class="text-4xl mb-4">🗣️</div>
+                    <h3 class="text-lg font-extrabold text-amber-900 mb-2">宝可梦对质</h3>
+                    <p class="text-sm text-slate-600">皮卡丘为唯一能听懂宝可梦的侦探，从证人宝可梦处获取关键证词。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-stone-100 to-amber-50 rounded-2xl p-6 border-2 border-stone-400">
+                    <div class="text-4xl mb-4">⚖️</div>
+                    <h3 class="text-lg font-extrabold text-amber-900 mb-2">真 相 揭 晓</h3>
+                    <p class="text-sm text-slate-600">在关键节点选择正确证据，揭穿嫌疑人谎言，推进案件。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 重要角色 -->
+    <section id="characters" class="py-16 bg-stone-200 newsprint-bg">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="text-center mb-12">
+                <span class="text-amber-700 font-bold text-sm tracking-widest" style="font-family: Georgia, serif;">DRAMATIS PERSONAE · 登场人物</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-amber-950 mt-1" style="font-family: Georgia, serif;">关键角色档案</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-xl border-t-4 border-yellow-500">
+                    <div class="aspect-[3/4] bg-gradient-to-br from-yellow-200 to-amber-300 flex items-center justify-center relative">
+                        <div class="text-7xl">⚡</div>
+                        <div class="absolute top-3 right-3 bg-yellow-500 text-white px-2 py-0.5 rounded text-xs">主角</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-extrabold text-amber-900" style="font-family: Georgia, serif;">皮卡丘侦探</h3>
+                        <p class="text-xs text-slate-500 mb-2">Detective Pikachu</p>
+                        <p class="text-sm text-slate-600">自称名侦探的会说话皮卡丘，戴猎鹿帽，爱喝咖啡，记忆断片，与哈利有着神秘联系。</p>
+                    </div>
+                </div>
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-xl border-t-4 border-amber-700">
+                    <div class="aspect-[3/4] bg-gradient-to-br from-amber-200 to-stone-300 flex items-center justify-center relative">
+                        <div class="text-7xl">🧑</div>
+                        <div class="absolute top-3 right-3 bg-amber-700 text-white px-2 py-0.5 rounded text-xs">搭档</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-extrabold text-amber-900" style="font-family: Georgia, serif;">提姆·古德曼</h3>
+                        <p class="text-xs text-slate-500 mb-2">Tim Goodman</p>
+                        <p class="text-sm text-slate-600">大学生，为寻失踪父亲哈利来到莱姆市，意外结识皮卡丘，成为其搭档。</p>
+                    </div>
+                </div>
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-xl border-t-4 border-stone-700">
+                    <div class="aspect-[3/4] bg-gradient-to-br from-stone-200 to-amber-200 flex items-center justify-center relative">
+                        <div class="text-7xl">🕵️</div>
+                        <div class="absolute top-3 right-3 bg-stone-700 text-white px-2 py-0.5 rounded text-xs">失踪者</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-extrabold text-amber-900" style="font-family: Georgia, serif;">哈利·古德曼</h3>
+                        <p class="text-xs text-slate-500 mb-2">Harry Goodman</p>
+                        <p class="text-sm text-slate-600">提姆的父亲，顶尖宝可梦侦探。案件核心失踪者，藏着暗物质秘密。</p>
+                    </div>
+                </div>
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-xl border-t-4 border-purple-700">
+                    <div class="aspect-[3/4] bg-gradient-to-br from-purple-200 to-amber-100 flex items-center justify-center relative">
+                        <div class="text-7xl">🎤</div>
+                        <div class="absolute top-3 right-3 bg-purple-700 text-white px-2 py-0.5 rounded text-xs">辅助</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-extrabold text-amber-900" style="font-family: Georgia, serif;">艾美莉亚·迈耶</h3>
+                        <p class="text-xs text-slate-500 mb-2">Amelia Meyer</p>
+                        <p class="text-sm text-slate-600">莱姆市电视台记者，热心报道宝可梦事件，常为提姆提供线索。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 案件证物报章栏 -->
+    <section class="py-16 bg-amber-950 text-amber-50 relative overflow-hidden">
+        <div class="absolute inset-0 newsprint-bg opacity-10"></div>
+        <div class="container mx-auto px-4 max-w-6xl relative z-10">
+            <div class="text-center mb-10">
+                <span class="text-yellow-400 font-bold text-sm tracking-widest" style="font-family: Georgia, serif;">EVIDENCE BOARD · 证物栏</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold mt-1" style="font-family: Georgia, serif;">案件关键线索</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-amber-50 text-amber-950 p-5 rounded transform -rotate-2 flicker-clue border-2 border-amber-700">
+                    <div class="text-3xl mb-2">💎</div>
+                    <div class="font-bold">暗物质宝石</div>
+                    <div class="text-xs text-amber-800 mt-1">紫色发光晶体，案件核心</div>
+                </div>
+                <div class="bg-amber-50 text-amber-950 p-5 rounded transform rotate-2 flicker-clue border-2 border-amber-700" style="animation-delay: 0.5s;">
+                    <div class="text-3xl mb-2">☕</div>
+                    <div class="font-bold">咖啡杯</div>
+                    <div class="text-xs text-amber-800 mt-1">皮卡丘标志性道具</div>
+                </div>
+                <div class="bg-amber-50 text-amber-950 p-5 rounded transform -rotate-1 flicker-clue border-2 border-amber-700" style="animation-delay: 1s;">
+                    <div class="text-3xl mb-2">🎩</div>
+                    <div class="font-bold">猎鹿帽</div>
+                    <div class="text-xs text-amber-800 mt-1">侦探皮卡丘的招牌装扮</div>
+                </div>
+                <div class="bg-amber-50 text-amber-950 p-5 rounded transform rotate-3 flicker-clue border-2 border-amber-700" style="animation-delay: 1.5s;">
+                    <div class="text-3xl mb-2">📰</div>
+                    <div class="font-bold">案件简报</div>
+                    <div class="text-xs text-amber-800 mt-1">莱姆市新闻报道剪报</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 平台信息 -->
+    <section class="py-12 bg-stone-100">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <div class="grid md:grid-cols-4 gap-4 text-center">
+                <div class="bg-white rounded-2xl p-6 shadow">
+                    <i class="fas fa-gamepad text-3xl text-red-600 mb-2"></i>
+                    <div class="font-bold text-amber-900">Switch</div>
+                    <div class="text-xs text-slate-500">独占平台</div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow">
+                    <i class="fas fa-calendar text-3xl text-amber-700 mb-2"></i>
+                    <div class="font-bold text-amber-900">发售日</div>
+                    <div class="text-xs text-slate-500">2023.10.06</div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow">
+                    <i class="fas fa-building text-3xl text-purple-700 mb-2"></i>
+                    <div class="font-bold text-amber-900">开发商</div>
+                    <div class="text-xs text-slate-500">Creatures Inc.</div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow">
+                    <i class="fas fa-clapperboard text-3xl text-amber-700 mb-2"></i>
+                    <div class="font-bold text-amber-900">影视化</div>
+                    <div class="text-xs text-slate-500">2019 电影版</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 下载CTA -->
+    <section id="download" class="py-16 detective-hero text-yellow-50 relative overflow-hidden">
+        <div class="absolute inset-0 newsprint-bg opacity-10"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-9xl opacity-10 magnify-scan">🔍</div>
+        <div class="container mx-auto px-4 max-w-5xl relative z-10 text-center">
+            <span class="inline-block stamp">CASE OPEN</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-4 mt-3" style="font-family: Georgia, serif;">真相只有一个 · 立即调查</h2>
+            <p class="text-base md:text-lg text-stone-200 mb-8">国服 / 国际服 双通道官方下载入口</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 bg-yellow-400 text-amber-900 px-10 py-4 rounded-full font-extrabold text-lg btn-hover shadow-2xl">
+                    <i class="fas fa-flag"></i>
+                    <div class="text-left">
+                        <div class="text-xs opacity-80 font-normal">国服官方</div>
+                        <div>立即下载</div>
+                    </div>
+                </a>
+                <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 bg-stone-900 border-2 border-yellow-400 text-yellow-50 px-10 py-4 rounded-full font-extrabold text-lg btn-hover shadow-2xl">
+                    <i class="fas fa-globe"></i>
+                    <div class="text-left">
+                        <div class="text-xs opacity-80 font-normal">国际服</div>
+                        <div>立即下载</div>
+                    </div>
+                </a>
+            </div>
+            <p class="text-xs opacity-70 mt-6">支持 Nintendo Switch · 续作全面进化</p>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="bg-stone-900 text-amber-50 py-10">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-magnifying-glass text-2xl text-yellow-400"></i>
+                    <span class="text-lg font-extrabold text-yellow-300" style="font-family: Georgia, serif;">大侦探皮卡丘</span>
+                </div>
+                <a href="index.html" class="text-sm text-amber-300 hover:text-yellow-200">← 返回首页宝可梦大全</a>
+            </div>
+            <div class="border-t border-amber-900 pt-6 text-center text-xs text-amber-500">
+                <p>© 2026 www.aezscs.com · Detective Pikachu 是 Nintendo / Creatures Inc. / The Pokémon Company 的注册商标</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 浮动下载按钮 -->
+    <div class="fixed bottom-4 right-4 z-40 flex flex-col gap-2">
+        <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="bg-amber-700 text-yellow-50 w-14 h-14 rounded-full flex items-center justify-center shadow-xl btn-hover" title="国服下载">
+            <i class="fas fa-download text-xl"></i>
+        </a>
+        <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="bg-stone-900 border-2 border-yellow-400 text-yellow-50 w-14 h-14 rounded-full flex items-center justify-center shadow-xl btn-hover" title="国际服下载">
+            <i class="fas fa-globe text-xl"></i>
+        </a>
+    </div>
+</body>
+</html>

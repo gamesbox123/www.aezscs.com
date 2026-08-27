@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宝可梦不可思议迷宫救助队DX下载_Switch迷宫RPG变身宝可梦随机迷宫组队-aezscs</title>
+    <meta name="description" content="宝可梦不可思议迷宫救助队DX是2020年Switch迷宫RPG，玩家变身皮卡丘伊布等宝可梦，组建救助队随机迷宫救援其他宝可梦。">
+    <meta name="keywords" content="宝可梦不可思议迷宫,救助队DX下载,Mystery Dungeon,Rescue Team DX,迷宫RPG,变身宝可梦,随机迷宫,宝可梦救助队,组队冒险,宝可梦迷宫">
+    <meta name="author" content="aezscs宝可梦游戏大全">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="宝可梦不可思议迷宫救助队DX下载_Switch迷宫RPG变身宝可梦随机迷宫组队-aezscs">
+    <meta property="og:description" content="宝可梦不可思议迷宫救助队DX是2020年Switch迷宫RPG，玩家变身皮卡丘伊布等宝可梦，组建救助队随机迷宫救援其他宝可梦。">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:url" content="https://www.aezscs.com/pokemon-mystery-dungeon.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="宝可梦不可思议迷宫救助队DX下载_Switch迷宫RPG变身宝可梦随机迷宫组队-aezscs">
+    <meta name="twitter:description" content="宝可梦不可思议迷宫救助队DX是2020年Switch迷宫RPG，玩家变身皮卡丘伊布等宝可梦，组建救助队随机迷宫救援其他宝可梦。">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%235B21B6'/><path d='M20 20H40V40H20Z M50 20H80V30H50Z M50 40H80V80H50Z M20 50H40V80H20Z' fill='%23D4AF37'/></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* 迷宫主题：紫金奇幻卷轴风 */
+        :root {
+            --maze-purple: #5B21B6;
+            --maze-deep: #3B0F8F;
+            --fantasy-gold: #D4AF37;
+            --fantasy-light: #F4D03F;
+            --night-blue: #1E3A8A;
+            --adventure-green: #16A34A;
+            --parchment: #F5E6C8;
+        }
+        body { background: #1a0f2e; font-family: 'Cinzel', 'Noto Serif', serif; }
+        .maze-hero {
+            background:
+                radial-gradient(circle at 25% 30%, rgba(212, 175, 55, 0.3) 0%, transparent 55%),
+                radial-gradient(circle at 75% 70%, rgba(22, 163, 74, 0.25) 0%, transparent 55%),
+                linear-gradient(135deg, #3B0F8F 0%, #5B21B6 40%, #1E3A8A 100%);
+        }
+        /* 迷宫俯视网格背景 */
+        .maze-grid {
+            background-image:
+                linear-gradient(rgba(212, 175, 55, 0.1) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.1) 2px, transparent 2px);
+            background-size: 40px 40px;
+        }
+        /* 羊皮纸效果 */
+        .parchment {
+            background:
+                radial-gradient(ellipse at top left, rgba(139, 90, 43, 0.08), transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(139, 90, 43, 0.08), transparent 50%),
+                #F5E6C8;
+            position: relative;
+        }
+        .parchment::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 1px 1px, rgba(91, 33, 182, 0.05) 1px, transparent 0);
+            background-size: 8px 8px;
+            pointer-events: none;
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 25px 60px -15px rgba(212, 175, 55, 0.5);
+        }
+        .btn-hover { transition: all 0.3s ease; }
+        .btn-hover:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 12px 24px -6px rgba(212, 175, 55, 0.6);
+        }
+        html { scroll-behavior: smooth; }
+        /* 宝藏闪烁 */
+        @keyframes treasure-glow {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.6)); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 16px rgba(212, 175, 55, 1)); }
+        }
+        .treasure-glow { animation: treasure-glow 2.5s ease-in-out infinite; }
+        /* 火把闪烁 */
+        @keyframes torch-flicker {
+            0%, 100% { opacity: 0.9; transform: scaleY(1); }
+            50% { opacity: 1; transform: scaleY(1.05); }
+            75% { opacity: 0.85; transform: scaleY(0.98); }
+        }
+        .torch-flicker { animation: torch-flicker 1.5s ease-in-out infinite; }
+        @keyframes float-treasure {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .float-treasure { animation: float-treasure 3s ease-in-out infinite; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up { animation: fadeUp 0.8s ease-out forwards; }
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid var(--fantasy-gold);
+            outline-offset: 2px;
+        }
+        /* 卷轴边框 */
+        .scroll-border {
+            border: 3px double var(--fantasy-gold);
+            position: relative;
+        }
+        .scroll-border::before,
+        .scroll-border::after {
+            content: '';
+            position: absolute;
+            left: -8px;
+            right: -8px;
+            height: 12px;
+            background: linear-gradient(90deg, var(--fantasy-gold), var(--fantasy-light), var(--fantasy-gold));
+            border-radius: 6px;
+        }
+        .scroll-border::before { top: -6px; }
+        .scroll-border::after { bottom: -6px; }
+        /* 迷宫俯视小地图 */
+        .mini-maze {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 1px;
+            background: rgba(91, 33, 182, 0.4);
+        }
+        .mini-maze > div {
+            aspect-ratio: 1;
+            background: #1a0f2e;
+        }
+        .mini-maze > div.path { background: rgba(212, 175, 55, 0.4); }
+        .mini-maze > div.treasure { background: #D4AF37; }
+        .mini-maze > div.hero { background: #16A34A; }
+        .mini-maze > div.stairs { background: #1E3A8A; }
+    </style>
+<link rel="canonical" href="https://www.aezscs.com/pokemon-mystery-dungeon.html">
+</head>
+<body class="text-amber-50 antialiased">
+
+    <!-- 顶部导航 -->
+    <nav class="sticky top-0 z-50 bg-purple-950/95 backdrop-blur-lg shadow-lg border-b-2 border-yellow-600">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center max-w-7xl">
+            <a href="index.html" class="flex items-center gap-2">
+                <i class="fas fa-dungeon text-2xl text-yellow-400"></i>
+                <span class="text-lg font-extrabold bg-gradient-to-r from-yellow-300 to-amber-500 bg-clip-text text-transparent" style="font-family: 'Cinzel', serif;">不可思议迷宫救助队</span>
+            </a>
+            <ul class="hidden md:flex items-center gap-6 text-sm font-semibold">
+                <li><a href="index.html" class="text-amber-200 hover:text-yellow-300">首页</a></li>
+                <li><a href="#intro" class="text-amber-200 hover:text-yellow-300">奇遇简介</a></li>
+                <li><a href="#features" class="text-amber-200 hover:text-yellow-300">迷宫机制</a></li>
+                <li><a href="#starters" class="text-amber-200 hover:text-yellow-300">主角选择</a></li>
+                <li><a href="#download" class="text-amber-200 hover:text-yellow-300">下载</a></li>
+            </ul>
+            <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="bg-gradient-to-r from-yellow-500 to-amber-600 text-purple-950 px-5 py-2 rounded font-bold text-sm btn-hover flex items-center gap-2">
+                <i class="fas fa-download"></i> 国服下载
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero: 迷宫RPG奇幻风 -->
+    <header class="relative maze-hero text-amber-50 overflow-hidden">
+        <!-- 迷宫网格背景 -->
+        <div class="absolute inset-0 maze-grid opacity-60"></div>
+
+        <!-- 装饰：飘浮宝藏 -->
+        <div class="absolute top-1/4 right-1/5 text-5xl float-treasure">💰</div>
+        <div class="absolute bottom-1/3 left-1/5 text-4xl float-treasure" style="animation-delay: 1s;">💎</div>
+        <div class="absolute top-1/2 right-1/4 text-4xl float-treasure" style="animation-delay: 1.8s;">📜</div>
+
+        <!-- 火把装饰 -->
+        <div class="absolute top-10 left-10 text-4xl torch-flicker">🔥</div>
+        <div class="absolute top-10 right-10 text-4xl torch-flicker" style="animation-delay: 0.5s;">🔥</div>
+        <div class="absolute bottom-20 left-1/4 text-3xl torch-flicker" style="animation-delay: 1s;">🔥</div>
+
+        <!-- 装饰：迷宫俯视图小地图 -->
+        <div class="absolute bottom-1/4 right-12 w-40 h-40 mini-maze hidden lg:block shadow-2xl rounded border-2 border-yellow-600">
+            <div class="path"></div><div class="path"></div><div></div><div class="path"></div><div class="path"></div><div class="path"></div><div class="path"></div><div></div>
+            <div class="path"></div><div></div><div></div><div class="path"></div><div></div><div></div><div></div><div class="path"></div>
+            <div class="path"></div><div class="path"></div><div class="path"></div><div class="path"></div><div class="path"></div><div class="path"></div><div></div><div class="path"></div>
+            <div></div><div></div><div></div><div class="path"></div><div></div><div class="hero"></div><div class="path"></div><div class="path"></div>
+            <div class="path"></div><div class="path"></div><div class="path"></div><div class="path"></div><div class="path"></div><div class="path"></div><div></div><div></div>
+            <div></div><div></div><div></div><div class="treasure"></div><div class="path"></div><div></div><div></div><div class="stairs"></div>
+            <div class="path"></div><div class="path"></div><div class="path"></div><div class="path"></div><div class="path"></div><div class="path"></div><div class="path"></div><div class="path"></div>
+            <div></div><div></div><div></div><div class="path"></div><div></div><div></div><div></div><div class="path"></div>
+        </div>
+
+        <div class="container mx-auto px-4 max-w-7xl relative z-10 py-16 md:py-24">
+            <div class="max-w-3xl fade-up">
+                <div class="flex flex-wrap gap-2 mb-5">
+                    <span class="bg-yellow-500 text-purple-950 px-4 py-1.5 rounded text-xs font-bold tracking-wider">奇 幻 卷 轴</span>
+                    <span class="bg-purple-700 text-amber-50 px-4 py-1.5 rounded text-xs font-bold tracking-wider">迷宫 RPG</span>
+                    <span class="bg-blue-800 text-amber-50 px-4 py-1.5 rounded text-xs font-bold tracking-wider">2020 Switch 复刻</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-3 leading-tight" style="font-family: 'Cinzel', serif;">
+                    不可思议<span class="bg-gradient-to-r from-yellow-300 to-amber-500 bg-clip-text text-transparent">迷宫</span>救助队
+                </h1>
+                <p class="text-xl md:text-2xl font-bold mb-4 text-yellow-300" style="font-family: 'Cinzel', serif;">Pokémon Mystery Dungeon Rescue Team DX · 化身为宝可梦</p>
+                <p class="text-base md:text-lg mb-8 text-amber-100 leading-relaxed max-w-2xl">
+                    一夜醒来，你竟变成了宝可梦！与邂逅的伙伴组建救助队，潜入随机生成的不可思议迷宫，救援遇难的宝可梦，揭开自然灾害背后的真相。2020 年 Switch 高清复刻，水彩绘卷画风治愈奇幻。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-yellow-500 to-amber-600 text-purple-950 px-8 py-4 rounded font-extrabold text-lg btn-hover shadow-2xl">
+                        <i class="fas fa-flag"></i> 国服下载入口
+                    </a>
+                    <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-slate-900 border-2 border-yellow-500 text-amber-50 px-8 py-4 rounded font-extrabold text-lg btn-hover shadow-2xl">
+                        <i class="fas fa-globe"></i> 国际服下载
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 卷轴波浪分割 -->
+        <svg role="img" aria-label="宝可梦不可思议迷宫救助队DX下载装饰图形" class="block w-full" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="#1a0f2e"/>
+        </svg>
+    </header>
+
+    <!-- 数据统计带 -->
+    <section class="py-10 bg-purple-950 border-y-2 border-yellow-600">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-yellow-400">2020</div>
+                    <div class="text-xs text-amber-200 mt-1">3.6 Switch 发售</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-green-400">16 种</div>
+                    <div class="text-xs text-amber-200 mt-1">主角宝可梦可选</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-blue-400">1-2 万</div>
+                    <div class="text-xs text-amber-200 mt-1">Google 月搜</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-purple-300">2005</div>
+                    <div class="text-xs text-amber-200 mt-1">NDS 原作年份</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 奇遇简介 -->
+    <section id="intro" class="py-16 bg-purple-950">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="grid md:grid-cols-5 gap-10 items-center">
+                <div class="md:col-span-3">
+                    <span class="text-yellow-400 font-bold text-sm tracking-widest" style="font-family: 'Cinzel', serif;">PROLOGUE · 奇遇简介</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-amber-50 mt-1 mb-5" style="font-family: 'Cinzel', serif;">变成宝可梦的冒险</h2>
+                    <p class="text-amber-100/90 leading-relaxed mb-4">
+                        <strong class="text-yellow-300">《宝可梦不可思议迷宫 救助队 DX》</strong>（Pokémon Mystery Dungeon: Rescue Team DX）由 Spike Chunsoft 开发，2020 年 3 月 6 日登陆 Nintendo Switch，是 2005 年 NDS 版《救助队赤之救助队/青之救助队》的高清复刻。
+                    </p>
+                    <p class="text-amber-100/90 leading-relaxed mb-4">
+                        故事始于一场奇遇——某日你醒来，竟发现自己<strong class="text-yellow-300">变成了宝可梦</strong>，还获得了能与宝可梦对话的能力。在新结识的伙伴邀请下，你们组建救助队，奔赴不可思议迷宫救援遇难的宝可梦。
+                    </p>
+                    <p class="text-amber-100/90 leading-relaxed">
+                        然而自然异变接连发生——地震、流星、传说宝可梦暴走，似乎与你"变成宝可梦"的奥秘有千丝万缕联系。揭开真相，找到回到人类世界之路，就在这场迷宫冒险之中。
+                    </p>
+                </div>
+                <div class="md:col-span-2">
+                    <div class="scroll-border parchment p-6 rounded">
+                        <div class="text-center">
+                            <div class="text-6xl mb-3 treasure-glow">📜</div>
+                            <div class="text-xl font-extrabold text-purple-900" style="font-family: 'Cinzel', serif;">奇 妙 卷 轴</div>
+                            <div class="text-sm text-amber-900 mt-1">Quest Scroll</div>
+                            <hr class="my-4 border-purple-900/30">
+                            <p class="text-xs text-purple-900/80 italic">"汝已化身为宝可梦，<br>结伴深入不可思议迷宫，<br>拯救苦难众生，<br>揭开天变之奥秘。"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 迷宫机制（核心玩法） -->
+    <section id="features" class="py-16 bg-gradient-to-b from-purple-900 to-purple-950">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="text-center mb-12">
+                <span class="text-yellow-400 font-bold text-sm tracking-widest" style="font-family: 'Cinzel', serif;">MECHANICS · 迷宫机制</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-amber-50 mt-1" style="font-family: 'Cinzel', serif;">奇幻四大要素</h2>
+                <p class="text-amber-200/80 mt-2">回合制 · 随机生成 · 救援任务</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card-hover bg-purple-900/60 rounded-2xl p-6 border-2 border-yellow-600/60">
+                    <div class="text-4xl mb-4">🦊</div>
+                    <h3 class="text-lg font-extrabold text-yellow-300 mb-2">变 身 宝 可 梦</h3>
+                    <p class="text-sm text-amber-100/80">玩家根据性格测试被分配为主角宝可梦，从人类视角变成宝可梦视角体验世界。</p>
+                </div>
+                <div class="card-hover bg-purple-900/60 rounded-2xl p-6 border-2 border-yellow-600/60">
+                    <div class="text-4xl mb-4">🗺️</div>
+                    <h3 class="text-lg font-extrabold text-yellow-300 mb-2">随 机 迷 宫</h3>
+                    <p class="text-sm text-amber-100/80">每次进入迷宫，楼层布局、宝可梦分布、道具、宝藏位置全部随机生成，永不重复。</p>
+                </div>
+                <div class="card-hover bg-purple-900/60 rounded-2xl p-6 border-2 border-yellow-600/60">
+                    <div class="text-4xl mb-4">🤝</div>
+                    <h3 class="text-lg font-extrabold text-yellow-300 mb-2">救 援 队 组 建</h3>
+                    <p class="text-sm text-amber-100/80">招募迷宫中遇到的宝可梦，组建大型救助队，分配任务，挑战深层迷宫。</p>
+                </div>
+                <div class="card-hover bg-purple-900/60 rounded-2xl p-6 border-2 border-yellow-600/60">
+                    <div class="text-4xl mb-4">⚔️</div>
+                    <h3 class="text-lg font-extrabold text-yellow-300 mb-2">回 合 制 战 斗</h3>
+                    <p class="text-sm text-amber-100/80">每走一步即一回合，敌方宝可梦同步行动。位置、招式范围、道具时机决定胜负。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主角宝可梦选择 -->
+    <section id="starters" class="py-16 bg-purple-950 relative overflow-hidden">
+        <div class="absolute inset-0 maze-grid opacity-30"></div>
+        <div class="container mx-auto px-4 max-w-7xl relative z-10">
+            <div class="text-center mb-12">
+                <span class="text-yellow-400 font-bold text-sm tracking-widest" style="font-family: 'Cinzel', serif;">HEROES · 主角宝可梦</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-amber-50 mt-1" style="font-family: 'Cinzel', serif;">你将变成哪一只？</h2>
+                <p class="text-amber-200/80 mt-2">性格测试决定主角 · 16 种可选</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="card-hover bg-gradient-to-br from-yellow-500/20 to-amber-700/20 rounded-2xl p-6 border border-yellow-500/50 text-center">
+                    <div class="text-6xl mb-3">⚡</div>
+                    <h3 class="text-lg font-extrabold text-yellow-300">皮卡丘</h3>
+                    <p class="text-xs text-amber-200/70 mt-1">电系 · 勇敢型</p>
+                    <p class="text-xs text-amber-100/70 mt-2">招牌主角，攻击型开局。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-orange-500/20 to-red-700/20 rounded-2xl p-6 border border-orange-500/50 text-center">
+                    <div class="text-6xl mb-3">🔥</div>
+                    <h3 class="text-lg font-extrabold text-orange-300">火 系 主 角</h3>
+                    <p class="text-xs text-amber-200/70 mt-1">小火龙/火球鼠<br>烈焰猴/暖暖猪</p>
+                    <p class="text-xs text-amber-100/70 mt-2">输出火力旺盛。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-blue-500/20 to-cyan-700/20 rounded-2xl p-6 border border-blue-500/50 text-center">
+                    <div class="text-6xl mb-3">💧</div>
+                    <h3 class="text-lg font-extrabold text-blue-300">水 系 主 角</h3>
+                    <p class="text-xs text-amber-200/70 mt-1">杰尼龟/水跃鱼<br>沼跃鱼/水水獭</p>
+                    <p class="text-xs text-amber-100/70 mt-2">稳扎稳打持续力。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-green-500/20 to-emerald-700/20 rounded-2xl p-6 border border-green-500/50 text-center">
+                    <div class="text-6xl mb-3">🌱</div>
+                    <h3 class="text-lg font-extrabold text-green-300">草 系 主 角</h3>
+                    <p class="text-xs text-amber-200/70 mt-1">妙蛙种子/木守宫<br>草苗龟/藤藤蛇</p>
+                    <p class="text-xs text-amber-100/70 mt-2">辅助与状态大师。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-amber-500/20 to-yellow-700/20 rounded-2xl p-6 border border-amber-500/50 text-center">
+                    <div class="text-6xl mb-3">🦊</div>
+                    <h3 class="text-lg font-extrabold text-amber-300">伊 布</h3>
+                    <p class="text-xs text-amber-200/70 mt-1">普通系 · 活泼型</p>
+                    <p class="text-xs text-amber-100/70 mt-2">可进化为多种属性形态。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-pink-500/20 to-purple-700/20 rounded-2xl p-6 border border-pink-500/50 text-center">
+                    <div class="text-6xl mb-3">🧚</div>
+                    <h3 class="text-lg font-extrabold text-pink-300">向 日 花 怪</h3>
+                    <p class="text-xs text-amber-200/70 mt-1">草系 · 安静型</p>
+                    <p class="text-xs text-amber-100/70 mt-2">光合作用回血能手。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-indigo-500/20 to-blue-700/20 rounded-2xl p-6 border border-indigo-500/50 text-center">
+                    <div class="text-6xl mb-3">👁️</div>
+                    <h3 class="text-lg font-extrabold text-indigo-300">梦 妖</h3>
+                    <p class="text-xs text-amber-200/70 mt-1">幽灵系 · 内向型</p>
+                    <p class="text-xs text-amber-100/70 mt-2">神秘属性，特殊配招。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-teal-500/20 to-cyan-700/20 rounded-2xl p-6 border border-teal-500/50 text-center">
+                    <div class="text-6xl mb-3">🪶</div>
+                    <h3 class="text-lg font-extrabold text-teal-300">木 木 枭</h3>
+                    <p class="text-xs text-amber-200/70 mt-1">草/飞 · 勤奋型</p>
+                    <p class="text-xs text-amber-100/70 mt-2">夜行属性，深夜无敌。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 救援任务展示 -->
+    <section class="py-16 bg-purple-900 relative overflow-hidden">
+        <div class="absolute inset-0 maze-grid opacity-20"></div>
+        <div class="container mx-auto px-4 max-w-6xl relative z-10">
+            <div class="text-center mb-10">
+                <span class="text-yellow-400 font-bold text-sm tracking-widest" style="font-family: 'Cinzel', serif;">QUESTS · 救援任务</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-amber-50 mt-1" style="font-family: 'Cinzel', serif;">三大迷宫类型</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card-hover parchment p-6 rounded-2xl border-2 border-amber-600">
+                    <div class="text-4xl mb-3">🆘</div>
+                    <h3 class="text-lg font-extrabold text-purple-900" style="font-family: 'Cinzel', serif;">救助任务</h3>
+                    <p class="text-sm text-purple-900/80 mt-2">接到 S.O.S 信件，深入迷宫救援遇难宝可梦，奖励道具与点数。</p>
+                </div>
+                <div class="card-hover parchment p-6 rounded-2xl border-2 border-amber-600">
+                    <div class="text-4xl mb-3">🏔️</div>
+                    <h3 class="text-lg font-extrabold text-purple-900" style="font-family: 'Cinzel', serif;">主线迷宫</h3>
+                    <p class="text-sm text-purple-900/80 mt-2">推进剧情的核心迷宫，挑战传说宝可梦，揭开天变真相。</p>
+                </div>
+                <div class="card-hover parchment p-6 rounded-2xl border-2 border-amber-600">
+                    <div class="text-4xl mb-3">💎</div>
+                    <h3 class="text-lg font-extrabold text-purple-900" style="font-family: 'Cinzel', serif;">宝藏迷宫</h3>
+                    <p class="text-sm text-purple-900/80 mt-2">高难度挑战迷宫，深层有稀有道具与进化水晶，硬核玩家天堂。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 平台信息 -->
+    <section class="py-12 bg-purple-950">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <div class="grid md:grid-cols-4 gap-4 text-center">
+                <div class="bg-purple-900/60 rounded-2xl p-6 border border-yellow-600/40">
+                    <i class="fas fa-gamepad text-3xl text-red-500 mb-2"></i>
+                    <div class="font-bold text-amber-50">Switch</div>
+                    <div class="text-xs text-amber-200/60">独占平台</div>
+                </div>
+                <div class="bg-purple-900/60 rounded-2xl p-6 border border-yellow-600/40">
+                    <i class="fas fa-calendar text-3xl text-yellow-400 mb-2"></i>
+                    <div class="font-bold text-amber-50">发售日</div>
+                    <div class="text-xs text-amber-200/60">2020.3.6</div>
+                </div>
+                <div class="bg-purple-900/60 rounded-2xl p-6 border border-yellow-600/40">
+                    <i class="fas fa-building text-3xl text-green-400 mb-2"></i>
+                    <div class="font-bold text-amber-50">开发商</div>
+                    <div class="text-xs text-amber-200/60">Spike Chunsoft</div>
+                </div>
+                <div class="bg-purple-900/60 rounded-2xl p-6 border border-yellow-600/40">
+                    <i class="fas fa-palette text-3xl text-purple-300 mb-2"></i>
+                    <div class="font-bold text-amber-50">画风</div>
+                    <div class="text-xs text-amber-200/60">水彩绘卷</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 下载CTA -->
+    <section id="download" class="py-16 maze-hero text-amber-50 relative overflow-hidden">
+        <div class="absolute inset-0 maze-grid opacity-40"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-9xl opacity-10 float-treasure">📜</div>
+        <div class="container mx-auto px-4 max-w-5xl relative z-10 text-center">
+            <span class="inline-block bg-yellow-500 text-purple-950 px-4 py-1 rounded text-xs font-bold mb-4 tracking-wider">QUEST BEGIN · 启程</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-4" style="font-family: 'Cinzel', serif;">化身为宝可梦 · 开启奇遇</h2>
+            <p class="text-base md:text-lg text-amber-100/90 mb-8">国服 / 国际服 双通道官方下载入口</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-yellow-500 to-amber-600 text-purple-950 px-10 py-4 rounded font-extrabold text-lg btn-hover shadow-2xl">
+                    <i class="fas fa-flag"></i>
+                    <div class="text-left">
+                        <div class="text-xs opacity-80 font-normal">国服官方</div>
+                        <div>立即下载</div>
+                    </div>
+                </a>
+                <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 bg-slate-900 border-2 border-yellow-500 text-amber-50 px-10 py-4 rounded font-extrabold text-lg btn-hover shadow-2xl">
+                    <i class="fas fa-globe"></i>
+                    <div class="text-left">
+                        <div class="text-xs opacity-80 font-normal">国际服</div>
+                        <div>立即下载</div>
+                    </div>
+                </a>
+            </div>
+            <p class="text-xs opacity-70 mt-6">支持 Nintendo Switch · 水彩绘卷高清复刻</p>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="bg-purple-950 text-amber-50 py-10 border-t-2 border-yellow-600">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-dungeon text-2xl text-yellow-400"></i>
+                    <span class="text-lg font-extrabold bg-gradient-to-r from-yellow-300 to-amber-500 bg-clip-text text-transparent" style="font-family: 'Cinzel', serif;">不可思议迷宫救助队</span>
+                </div>
+                <a href="index.html" class="text-sm text-amber-200 hover:text-yellow-300">← 返回首页宝可梦大全</a>
+            </div>
+            <div class="border-t border-purple-800 pt-6 text-center text-xs text-amber-200/50">
+                <p>© 2026 www.aezscs.com · Pokémon Mystery Dungeon 是 Nintendo / Spike Chunsoft / The Pokémon Company 的注册商标</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 浮动下载按钮 -->
+    <div class="fixed bottom-4 right-4 z-40 flex flex-col gap-2">
+        <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="bg-gradient-to-r from-yellow-500 to-amber-600 text-purple-950 w-14 h-14 rounded-full flex items-center justify-center shadow-xl btn-hover" title="国服下载">
+            <i class="fas fa-download text-xl"></i>
+        </a>
+        <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="bg-slate-900 border-2 border-yellow-500 text-amber-50 w-14 h-14 rounded-full flex items-center justify-center shadow-xl btn-hover" title="国际服下载">
+            <i class="fas fa-globe text-xl"></i>
+        </a>
+    </div>
+</body>
+</html>

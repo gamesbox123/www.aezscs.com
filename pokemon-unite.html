@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宝可梦大集结(Pokemon UNITE)下载_首款MOBA 5v5团队_安卓iOSSwitch三端-aezscs</title>
+    <meta name="description" content="宝可梦大集结是2021年首款宝可梦MOBA，5v5团队对战投球得分推塔机制，公平竞技不卖数值，三端通玩。">
+    <meta name="keywords" content="宝可梦大集结,Pokemon UNITE下载,宝可梦MOBA,5v5对战,宝可梦手游,安卓iOSSwitch三端,公平竞技,MOBA手游,宝可梦竞技">
+    <meta name="author" content="aezscs宝可梦游戏大全">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="宝可梦大集结(Pokemon UNITE)下载_首款MOBA 5v5团队_安卓iOSSwitch三端-aezscs">
+    <meta property="og:description" content="宝可梦大集结是2021年首款宝可梦MOBA，5v5团队对战投球得分推塔机制，公平竞技不卖数值，三端通玩。">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:url" content="https://www.aezscs.com/pokemon-unite.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="宝可梦大集结(Pokemon UNITE)下载_首款MOBA 5v5团队_安卓iOSSwitch三端-aezscs">
+    <meta name="twitter:description" content="宝可梦大集结是2021年首款宝可梦MOBA，5v5团队对战投球得分推塔机制，公平竞技不卖数值，三端通玩。">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23FF6B35' stroke='%237C3AED' stroke-width='4'/><path d='M50 8L62 38L92 50L62 62L50 92L38 62L8 50L38 38Z' fill='%23FFD700'/></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* UNITE主题：电竞橙紫青金 */
+        :root {
+            --unite-orange: #FF6B35;
+            --unite-purple: #7C3AED;
+            --unite-cyan: #06B6D4;
+            --champion-gold: #FFD700;
+        }
+        body { background: #0f0a1f; font-family: 'Rajdhani', 'Noto Sans', -apple-system, sans-serif; }
+        .unite-hero {
+            background:
+                radial-gradient(circle at 25% 30%, rgba(255, 107, 53, 0.45) 0%, transparent 55%),
+                radial-gradient(circle at 75% 70%, rgba(124, 58, 237, 0.45) 0%, transparent 55%),
+                linear-gradient(135deg, #1a0f3a 0%, #2d1b4e 50%, #0f0a1f 100%);
+        }
+        /* MOBA地图网格背景 */
+        .moba-grid {
+            background-image:
+                linear-gradient(rgba(6, 182, 212, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(6, 182, 212, 0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 25px 60px -15px rgba(255, 107, 53, 0.45);
+        }
+        .btn-hover { transition: all 0.3s ease; }
+        .btn-hover:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 12px 24px -6px rgba(255, 215, 0, 0.5);
+        }
+        html { scroll-behavior: smooth; }
+        /* 电竞光线扫描 */
+        @keyframes scan-line {
+            0% { transform: translateY(-100%); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(100%); opacity: 0; }
+        }
+        .scan-line { animation: scan-line 4s ease-in-out infinite; }
+        @keyframes pulse-energy {
+            0%, 100% { transform: scale(1); opacity: 0.9; box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.6); }
+            50% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 0 12px rgba(255, 215, 0, 0); }
+        }
+        .energy-pulse { animation: pulse-energy 2s ease-in-out infinite; }
+        @keyframes rotate-emblem {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .emblem-rotate { animation: rotate-emblem 12s linear infinite; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up { animation: fadeUp 0.8s ease-out forwards; }
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid var(--unite-cyan);
+            outline-offset: 2px;
+        }
+        /* 电竞HUD边框 */
+        .hud-border {
+            position: relative;
+            clip-path: polygon(0 12px, 12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px));
+        }
+        .hud-glow {
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.4), inset 0 0 30px rgba(6, 182, 212, 0.1);
+        }
+        .vs-divider {
+            background: linear-gradient(90deg, transparent, var(--unite-orange), var(--champion-gold), var(--unite-purple), transparent);
+        }
+    </style>
+<link rel="canonical" href="https://www.aezscs.com/pokemon-unite.html">
+</head>
+<body class="text-slate-100 antialiased">
+
+    <!-- 顶部导航 -->
+    <nav class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-lg shadow-lg border-b-2 border-orange-500">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center max-w-7xl">
+            <a href="index.html" class="flex items-center gap-2">
+                <div class="relative w-8 h-8">
+                    <div class="absolute inset-0 emblem-rotate">
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 bg-orange-500 rounded-full"></div>
+                        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 bg-purple-500 rounded-full"></div>
+                        <div class="absolute left-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-cyan-400 rounded-full"></div>
+                        <div class="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-yellow-400 rounded-full"></div>
+                    </div>
+                </div>
+                <span class="text-lg font-extrabold bg-gradient-to-r from-orange-500 via-yellow-400 to-purple-500 bg-clip-text text-transparent tracking-wider">宝可梦大集结</span>
+            </a>
+            <ul class="hidden md:flex items-center gap-6 text-sm font-semibold uppercase tracking-wide">
+                <li><a href="index.html" class="text-slate-300 hover:text-orange-400">首页</a></li>
+                <li><a href="#intro" class="text-slate-300 hover:text-orange-400">游戏简介</a></li>
+                <li><a href="#features" class="text-slate-300 hover:text-orange-400">核心玩法</a></li>
+                <li><a href="#roster" class="text-slate-300 hover:text-orange-400">热门阵容</a></li>
+                <li><a href="#download" class="text-slate-300 hover:text-orange-400">下载</a></li>
+            </ul>
+            <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="bg-gradient-to-r from-orange-500 to-yellow-500 text-slate-900 px-5 py-2 rounded font-bold text-sm btn-hover flex items-center gap-2 uppercase">
+                <i class="fas fa-download"></i> 国服下载
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero: MOBA电竞橙紫风 -->
+    <header class="relative unite-hero text-white overflow-hidden">
+        <!-- MOBA地图网格 -->
+        <div class="absolute inset-0 moba-grid opacity-60"></div>
+        <!-- 扫描光线 -->
+        <div class="absolute inset-x-0 top-0 h-px bg-cyan-400 scan-line"></div>
+
+        <!-- 装饰：能量节点 -->
+        <div class="absolute top-1/4 left-1/5 w-4 h-4 bg-yellow-400 rounded-full energy-pulse"></div>
+        <div class="absolute top-2/3 right-1/4 w-4 h-4 bg-cyan-400 rounded-full energy-pulse" style="animation-delay: 0.7s;"></div>
+        <div class="absolute bottom-1/4 left-1/3 w-4 h-4 bg-orange-500 rounded-full energy-pulse" style="animation-delay: 1.4s;"></div>
+        <div class="absolute top-1/3 right-1/5 w-4 h-4 bg-purple-500 rounded-full energy-pulse" style="animation-delay: 0.3s;"></div>
+
+        <!-- 中心旋转徽章 -->
+        <div class="absolute top-1/2 right-10 -translate-y-1/2 text-9xl opacity-15 emblem-rotate hidden lg:block">⚔️</div>
+
+        <div class="container mx-auto px-4 max-w-7xl relative z-10 py-16 md:py-24">
+            <div class="max-w-3xl fade-up">
+                <div class="flex flex-wrap gap-2 mb-5">
+                    <span class="bg-orange-500 text-white px-4 py-1.5 rounded text-xs font-bold uppercase tracking-wider">首款 MOBA</span>
+                    <span class="bg-purple-600 text-white px-4 py-1.5 rounded text-xs font-bold uppercase tracking-wider">5v5 团队对战</span>
+                    <span class="bg-cyan-500 text-slate-900 px-4 py-1.5 rounded text-xs font-bold uppercase tracking-wider">三平台齐发</span>
+                    <span class="bg-yellow-400 text-slate-900 px-4 py-1.5 rounded text-xs font-bold uppercase tracking-wider">不卖数值</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-3 leading-none tracking-tight">
+                    宝可梦 <span class="bg-gradient-to-r from-orange-500 to-yellow-400 bg-clip-text text-transparent">大集结</span>
+                </h1>
+                <p class="text-xl md:text-2xl font-bold mb-4 text-cyan-300 tracking-wide">Pokémon UNITE · 团结一致 · 制霸战场</p>
+                <p class="text-base md:text-lg mb-8 text-slate-300 leading-relaxed max-w-2xl">
+                    宝可梦首款 MOBA 手游！腾讯天美与宝可梦公司联合打造，2021 年 7 月 21 日三平台同步上线。5 人组队、对线推塔、得分机制全新玩法，无装备无属性付费——技术决定一切，公平竞技至上。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-yellow-500 text-slate-900 px-8 py-4 rounded font-extrabold text-lg btn-hover shadow-2xl uppercase tracking-wide">
+                        <i class="fas fa-flag"></i> 国服下载入口
+                    </a>
+                    <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-slate-800 border-2 border-cyan-500 text-white px-8 py-4 rounded font-extrabold text-lg btn-hover shadow-2xl uppercase tracking-wide">
+                        <i class="fas fa-globe"></i> 国际服下载
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 棱角分割 -->
+        <svg role="img" aria-label="宝可梦大集结装饰图形" class="block w-full" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0,40 L240,60 L480,20 L720,40 L960,10 L1200,30 L1440,0 L1440,60 L0,60 Z" fill="#0f0a1f"/>
+        </svg>
+    </header>
+
+    <!-- 数据统计带 -->
+    <section class="py-10 bg-slate-900 border-y-2 border-orange-500/40">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="hud-border bg-slate-800/60 p-4 hud-glow">
+                    <div class="text-3xl md:text-4xl font-extrabold text-orange-400">5 v 5</div>
+                    <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider">团队对战</div>
+                </div>
+                <div class="hud-border bg-slate-800/60 p-4 hud-glow">
+                    <div class="text-3xl md:text-4xl font-extrabold text-purple-400">3 平台</div>
+                    <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider">Android/iOS/Switch</div>
+                </div>
+                <div class="hud-border bg-slate-800/60 p-4 hud-glow">
+                    <div class="text-3xl md:text-4xl font-extrabold text-cyan-400">5-8 万</div>
+                    <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider">Google 月搜</div>
+                </div>
+                <div class="hud-border bg-slate-800/60 p-4 hud-glow">
+                    <div class="text-3xl md:text-4xl font-extrabold text-yellow-400">2021</div>
+                    <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider">7.21 发售</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 游戏简介 -->
+    <section id="intro" class="py-16 bg-slate-900">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div class="order-2 md:order-1">
+                    <span class="text-orange-400 font-bold text-sm tracking-widest uppercase">INTRO · 游戏简介</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1 mb-5">宝可梦首款 MOBA</h2>
+                    <p class="text-slate-300 leading-relaxed mb-4">
+                        <strong class="text-orange-400">《宝可梦大集结》</strong>（Pokémon UNITE）由腾讯天美工作室群与 The Pokémon Company 联合开发，2021 年 7 月 21 日登陆 Nintendo Switch，9 月登陆移动端，是宝可梦 IP 的首款 MOBA 竞技作品。
+                    </p>
+                    <p class="text-slate-300 leading-relaxed mb-4">
+                        每局 10 分钟，双方各 5 名玩家扮演不同宝可梦，在传道之路对战场地展开攻防。核心机制不是推爆水晶，而是<strong class="text-yellow-400">投球得分</strong>——击败野生 / 敌方宝可梦获取能量点数，冲入对方得分区投球，分数高者获胜。
+                    </p>
+                    <p class="text-slate-300 leading-relaxed">
+                        本作主打<strong class="text-cyan-400">公平竞技</strong>——不卖数值、不卖属性，所有强度皆可肝出。新宝可梦每赛季持续加入，已超 60 只可选角色，覆盖攻击型/防御型/平衡型/支援型/敏捷型五大职业。
+                    </p>
+                </div>
+                <div class="order-1 md:order-2">
+                    <div class="hud-border bg-gradient-to-br from-orange-500/30 via-purple-700/30 to-cyan-500/30 p-8 hud-glow relative overflow-hidden">
+                        <div class="absolute inset-0 moba-grid opacity-50"></div>
+                        <div class="relative text-center">
+                            <!-- 五人阵容示意 -->
+                            <div class="flex justify-center items-end gap-2 mb-4">
+                                <div class="w-10 h-16 bg-gradient-to-t from-orange-500 to-orange-400 rounded-t-lg"></div>
+                                <div class="w-10 h-20 bg-gradient-to-t from-purple-600 to-purple-400 rounded-t-lg"></div>
+                                <div class="w-10 h-24 bg-gradient-to-t from-cyan-500 to-cyan-300 rounded-t-lg"></div>
+                                <div class="w-10 h-20 bg-gradient-to-t from-yellow-500 to-yellow-300 rounded-t-lg"></div>
+                                <div class="w-10 h-16 bg-gradient-to-t from-pink-500 to-pink-400 rounded-t-lg"></div>
+                            </div>
+                            <div class="vs-divider h-px w-full mb-4"></div>
+                            <div class="flex justify-center items-end gap-2 mb-4">
+                                <div class="w-10 h-16 bg-gradient-to-t from-red-500 to-red-400 rounded-t-lg"></div>
+                                <div class="w-10 h-20 bg-gradient-to-t from-indigo-600 to-indigo-400 rounded-t-lg"></div>
+                                <div class="w-10 h-24 bg-gradient-to-t from-teal-500 to-teal-300 rounded-t-lg"></div>
+                                <div class="w-10 h-20 bg-gradient-to-t from-amber-500 to-amber-300 rounded-t-lg"></div>
+                                <div class="w-10 h-16 bg-gradient-to-t from-rose-500 to-rose-400 rounded-t-lg"></div>
+                            </div>
+                            <div class="text-xl font-extrabold text-yellow-400 uppercase tracking-wider">5 v 5 阵容对峙</div>
+                            <div class="text-xs text-slate-400 mt-1">投球得分 · 推塔攻防</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心玩法 -->
+    <section id="features" class="py-16 bg-gradient-to-b from-slate-900 to-slate-950">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="text-center mb-12">
+                <span class="text-orange-400 font-bold text-sm tracking-widest uppercase">FEATURES · 核心玩法</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1">MOBA 四大机制</h2>
+                <p class="text-slate-400 mt-2">10 分钟一局 · 公平竞技至上</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card-hover hud-border bg-slate-800/80 p-6 border border-orange-500/40">
+                    <div class="text-4xl mb-4">⚔️</div>
+                    <h3 class="text-lg font-extrabold text-orange-400 mb-2 uppercase">5v5 团队对战</h3>
+                    <p class="text-sm text-slate-300">五人组队，分路上中下，配合野生宝可梦刷新与团战节奏，技术与配合决定胜负。</p>
+                </div>
+                <div class="card-hover hud-border bg-slate-800/80 p-6 border border-yellow-500/40">
+                    <div class="text-4xl mb-4">⚽</div>
+                    <h3 class="text-lg font-extrabold text-yellow-400 mb-2 uppercase">投球得分机制</h3>
+                    <p class="text-sm text-slate-300">击败宝可梦获得能量点数，进入对方得分区投球得分，最后 2 分钟双倍分数翻盘时刻。</p>
+                </div>
+                <div class="card-hover hud-border bg-slate-800/80 p-6 border border-purple-500/40">
+                    <div class="text-4xl mb-4">🏰</div>
+                    <h3 class="text-lg font-extrabold text-purple-400 mb-2 uppercase">推塔与目标</h3>
+                    <p class="text-sm text-slate-300">摧毁对方一塔二塔打开通路，争夺中路的传说宝可梦（暴飞龙/快龙等）取得团战优势。</p>
+                </div>
+                <div class="card-hover hud-border bg-slate-800/80 p-6 border border-cyan-500/40">
+                    <div class="text-4xl mb-4">⚖️</div>
+                    <h3 class="text-lg font-extrabold text-cyan-400 mb-2 uppercase">不卖数值公平</h3>
+                    <p class="text-sm text-slate-300">无装备无属性付费，所有强度内容靠肝。新宝可梦每赛季加入，老玩家不被数值碾压。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 五大职业 -->
+    <section class="py-16 bg-slate-950 relative overflow-hidden">
+        <div class="absolute inset-0 moba-grid opacity-30"></div>
+        <div class="container mx-auto px-4 max-w-7xl relative z-10">
+            <div class="text-center mb-12">
+                <span class="text-cyan-400 font-bold text-sm tracking-widest uppercase">ROLES · 五大职业</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1">你的定位是？</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="card-hover bg-slate-800/80 rounded-lg p-5 text-center border-t-4 border-red-500">
+                    <i class="fas fa-bullseye text-3xl text-red-500 mb-2"></i>
+                    <div class="font-bold text-white">攻击型</div>
+                    <div class="text-xs text-slate-400 mt-1">远程输出</div>
+                </div>
+                <div class="card-hover bg-slate-800/80 rounded-lg p-5 text-center border-t-4 border-emerald-500">
+                    <i class="fas fa-shield-halved text-3xl text-emerald-500 mb-2"></i>
+                    <div class="font-bold text-white">防御型</div>
+                    <div class="text-xs text-slate-400 mt-1">坦克肉盾</div>
+                </div>
+                <div class="card-hover bg-slate-800/80 rounded-lg p-5 text-center border-t-4 border-blue-500">
+                    <i class="fas fa-bolt text-3xl text-blue-500 mb-2"></i>
+                    <div class="font-bold text-white">敏捷型</div>
+                    <div class="text-xs text-slate-400 mt-1">刺客突进</div>
+                </div>
+                <div class="card-hover bg-slate-800/80 rounded-lg p-5 text-center border-t-4 border-yellow-500">
+                    <i class="fas fa-scale-balanced text-3xl text-yellow-500 mb-2"></i>
+                    <div class="font-bold text-white">平衡型</div>
+                    <div class="text-xs text-slate-400 mt-1">全能战士</div>
+                </div>
+                <div class="card-hover bg-slate-800/80 rounded-lg p-5 text-center border-t-4 border-pink-500">
+                    <i class="fas fa-heart text-3xl text-pink-500 mb-2"></i>
+                    <div class="font-bold text-white">支援型</div>
+                    <div class="text-xs text-slate-400 mt-1">辅助治疗</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 热门宝可梦展示 -->
+    <section id="roster" class="py-16 bg-slate-900">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="text-center mb-12">
+                <span class="text-yellow-400 font-bold text-sm tracking-widest uppercase">ROSTER · 热门阵容</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1">人气集结参战宝可梦</h2>
+                <p class="text-slate-400 mt-2">60+ 可选角色 · 每赛季新增</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card-hover bg-gradient-to-br from-yellow-500/20 to-orange-600/20 rounded-lg p-6 border border-yellow-500/40 text-center">
+                    <div class="text-6xl mb-3">⚡</div>
+                    <h3 class="text-xl font-extrabold text-yellow-400">皮卡丘</h3>
+                    <p class="text-xs text-slate-400 mt-1">攻击型 · 远程电系</p>
+                    <p class="text-xs text-slate-500 mt-2">招牌角色，新手友好，输出爆炸。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-cyan-500/20 to-blue-700/20 rounded-lg p-6 border border-cyan-500/40 text-center">
+                    <div class="text-6xl mb-3">💧</div>
+                    <h3 class="text-xl font-extrabold text-cyan-400">卡咪龟</h3>
+                    <p class="text-xs text-slate-400 mt-1">支援型 · 远程水系</p>
+                    <p class="text-xs text-slate-500 mt-2">最强辅助之一，奶量与控制兼具。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-orange-500/20 to-red-700/20 rounded-lg p-6 border border-orange-500/40 text-center">
+                    <div class="text-6xl mb-3">🔥</div>
+                    <h3 class="text-xl font-extrabold text-orange-400">喷火龙</h3>
+                    <p class="text-xs text-slate-400 mt-1">平衡型 · 远程火系</p>
+                    <p class="text-xs text-slate-500 mt-2">人气超高，大招火力全开。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-purple-500/20 to-pink-700/20 rounded-lg p-6 border border-purple-500/40 text-center">
+                    <div class="text-6xl mb-3">🌙</div>
+                    <h3 class="text-xl font-extrabold text-purple-400">索罗亚克</h3>
+                    <p class="text-xs text-slate-400 mt-1">攻击型 · 近战暗系</p>
+                    <p class="text-xs text-slate-500 mt-2">操作上限极高，幻象切换秀翻全场。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-emerald-500/20 to-teal-700/20 rounded-lg p-6 border border-emerald-500/40 text-center">
+                    <div class="text-6xl mb-3">🦎</div>
+                    <h3 class="text-xl font-extrabold text-emerald-400">暴飞龙</h3>
+                    <p class="text-xs text-slate-400 mt-1">平衡型 · 近战龙系</p>
+                    <p class="text-xs text-slate-500 mt-2">中期争夺传说宝可梦，团战胜负手。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-rose-500/20 to-red-700/20 rounded-lg p-6 border border-rose-500/40 text-center">
+                    <div class="text-6xl mb-3">🦖</div>
+                    <h3 class="text-xl font-extrabold text-rose-400">怪力</h3>
+                    <p class="text-xs text-slate-400 mt-1">敏捷型 · 近战格斗</p>
+                    <p class="text-xs text-slate-500 mt-2">突进刺客，秒杀脆皮后排。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-indigo-500/20 to-blue-700/20 rounded-lg p-6 border border-indigo-500/40 text-center">
+                    <div class="text-6xl mb-3">🐉</div>
+                    <h3 class="text-xl font-extrabold text-indigo-400">快龙</h3>
+                    <p class="text-xs text-slate-400 mt-1">平衡型 · 近战龙系</p>
+                    <p class="text-xs text-slate-500 mt-2">传说宝可梦之一，控场核心。</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-amber-500/20 to-yellow-700/20 rounded-lg p-6 border border-amber-500/40 text-center">
+                    <div class="text-6xl mb-3">🛡️</div>
+                    <h3 class="text-xl font-extrabold text-amber-400">隆隆岩</h3>
+                    <p class="text-xs text-slate-400 mt-1">防御型 · 近战岩石</p>
+                    <p class="text-xs text-slate-500 mt-2">抗压坦克，团战吸收火力。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 平台信息 -->
+    <section class="py-12 bg-slate-950">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <div class="grid md:grid-cols-4 gap-4 text-center">
+                <div class="hud-border bg-slate-800/60 p-6 hud-glow">
+                    <i class="fab fa-android text-3xl text-green-500 mb-2"></i>
+                    <div class="font-bold text-white">Android</div>
+                    <div class="text-xs text-slate-500">移动端</div>
+                </div>
+                <div class="hud-border bg-slate-800/60 p-6 hud-glow">
+                    <i class="fab fa-apple text-3xl text-slate-200 mb-2"></i>
+                    <div class="font-bold text-white">iOS</div>
+                    <div class="text-xs text-slate-500">iPhone / iPad</div>
+                </div>
+                <div class="hud-border bg-slate-800/60 p-6 hud-glow">
+                    <i class="fas fa-gamepad text-3xl text-red-500 mb-2"></i>
+                    <div class="font-bold text-white">Switch</div>
+                    <div class="text-xs text-slate-500">Nintendo</div>
+                </div>
+                <div class="hud-border bg-slate-800/60 p-6 hud-glow">
+                    <i class="fas fa-calendar text-3xl text-orange-400 mb-2"></i>
+                    <div class="font-bold text-white">发售日</div>
+                    <div class="text-xs text-slate-500">2021.7.21</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 下载CTA -->
+    <section id="download" class="py-16 unite-hero text-white relative overflow-hidden">
+        <div class="absolute inset-0 moba-grid opacity-40"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-9xl opacity-10 emblem-rotate">⚔️</div>
+        <div class="container mx-auto px-4 max-w-5xl relative z-10 text-center">
+            <span class="inline-block bg-yellow-400 text-slate-900 px-4 py-1 rounded text-xs font-bold mb-4 uppercase tracking-wider">READY · 准备集结</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-4 uppercase tracking-wide">团结一致 · 制霸战场</h2>
+            <p class="text-base md:text-lg text-slate-300 mb-8">国服 / 国际服 双通道官方下载入口</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-orange-500 to-yellow-500 text-slate-900 px-10 py-4 rounded font-extrabold text-lg btn-hover shadow-2xl uppercase tracking-wide">
+                    <i class="fas fa-flag"></i>
+                    <div class="text-left">
+                        <div class="text-xs opacity-80 font-normal">国服官方</div>
+                        <div>立即下载</div>
+                    </div>
+                </a>
+                <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 bg-slate-800 border-2 border-cyan-500 text-white px-10 py-4 rounded font-extrabold text-lg btn-hover shadow-2xl uppercase tracking-wide">
+                    <i class="fas fa-globe"></i>
+                    <div class="text-left">
+                        <div class="text-xs opacity-80 font-normal">国际服</div>
+                        <div>立即下载</div>
+                    </div>
+                </a>
+            </div>
+            <p class="text-xs opacity-70 mt-6">支持 Android / iOS / Nintendo Switch 三平台 · 跨平台对战</p>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="bg-slate-950 text-white py-10 border-t-2 border-orange-500/40">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-bolt text-2xl text-orange-500"></i>
+                    <span class="text-lg font-extrabold bg-gradient-to-r from-orange-500 to-yellow-400 bg-clip-text text-transparent tracking-wider">宝可梦大集结</span>
+                </div>
+                <a href="index.html" class="text-sm text-slate-400 hover:text-orange-400">← 返回首页宝可梦大全</a>
+            </div>
+            <div class="border-t border-slate-700 pt-6 text-center text-xs text-slate-500">
+                <p>© 2026 www.aezscs.com · Pokémon UNITE 是 Nintendo / The Pokémon Company / TiMi Studios 的注册商标</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 浮动下载按钮 -->
+    <div class="fixed bottom-4 right-4 z-40 flex flex-col gap-2">
+        <a href="https://game.6266game.cn/website/aezscs/?JvkuJCmm" target="_blank" rel="noopener" class="bg-gradient-to-r from-orange-500 to-yellow-500 text-slate-900 w-14 h-14 rounded-full flex items-center justify-center shadow-xl btn-hover" title="国服下载">
+            <i class="fas fa-download text-xl"></i>
+        </a>
+        <a href="https://hk.qu06.cn/gtpcsc/?WS5W76WR" target="_blank" rel="noopener" class="bg-slate-800 border-2 border-cyan-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl btn-hover" title="国际服下载">
+            <i class="fas fa-globe text-xl"></i>
+        </a>
+    </div>
+</body>
+</html>
